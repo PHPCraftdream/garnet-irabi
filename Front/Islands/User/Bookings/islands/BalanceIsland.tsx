@@ -102,7 +102,7 @@ interface TopUpProps {
  * понимали, двигались ли настоящие деньги.
  */
 const TopUpForm: React.FC<TopUpProps> = ({amount, sending, onAmountChange, onSubmit}) => (
-    <div className="booking-card-shell" data-balance-topup data-test-id="topup-form">
+    <div className="balance-topup-card" data-test-id="topup-form">
         <div className="booking-form-body">
             <h5 className="booking-form-title">{balanceTopUp()}</h5>
             <p className="balance-notice" data-test-id="topup-notice">{balanceTopUpNotice()}</p>

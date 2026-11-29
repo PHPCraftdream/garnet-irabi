@@ -1,0 +1,37 @@
+/* Palette tokens of the app's own roles that mix theme colours; the light value and, when it differs, the `-dark` value. */
+:root {
+  --palette-bookrefund-wash: rgba(111, 109, 166, 0.1);
+  --palette-bookrefund-wash-dark: rgba(99, 102, 166, 0.1);
+  --palette-weekempty-ink: rgba(168, 162, 158, 0.75);
+  --palette-weekempty-ink-dark: rgba(161, 161, 170, 0.75);
+  --palette-filteractive-ink-subtle: rgba(111, 109, 166, 0.35);
+  --palette-filteractive-ink-subtle-dark: rgba(99, 102, 166, 0.35);
+  --palette-pagerfree-wash: rgba(79, 138, 102, 0.18);
+  --palette-pagerfree-wash-dark: rgba(74, 222, 128, 0.18);
+  --palette-pagerpending-wash: rgba(176, 106, 74, 0.18);
+  --palette-pagerpending-wash-dark: rgba(251, 146, 60, 0.18);
+  --palette-pagerbooked-wash: rgba(74, 72, 134, 0.18);
+  --palette-pagerbooked-wash-dark: rgba(99, 102, 166, 0.18);
+  --palette-pagercompleted-wash: rgba(107, 114, 128, 0.2);
+  --palette-pagercompleted-wash-dark: rgba(156, 163, 175, 0.2);
+  --palette-glassbookdismiss-edge-glass: rgb(235, 233, 232);
+  --palette-glassbookdismiss-edge-glass-dark: rgb(74, 74, 76);
+  --palette-glassadminsupportdismiss-edge-glass: rgb(235, 233, 232);
+  --palette-glassadminsupportdismiss-edge-glass-dark: rgb(74, 74, 76);
+  --palette-bookview-edge-glass: rgb(235, 233, 232);
+  --palette-bookview-edge-glass-dark: rgb(74, 74, 76);
+  --palette-batchremove-edge-glass: rgb(235, 233, 232);
+  --palette-batchremove-edge-glass-dark: rgb(74, 74, 76);
+  --palette-userbalance-wash-glass: rgba(255, 255, 255, 0.48);
+  --palette-userbalance-wash-glass-dark: rgba(24, 24, 27, 0.48);
+  --palette-userbalance-edge-glass: rgb(237, 236, 235);
+  --palette-userbalance-edge-glass-dark: rgb(61, 61, 63);
+  --palette-userdashempty-wash-glass: rgba(255, 255, 255, 0.48);
+  --palette-userdashempty-wash-glass-dark: rgba(24, 24, 27, 0.48);
+  --palette-userdashempty-edge-glass: rgb(237, 236, 235);
+  --palette-userdashempty-edge-glass-dark: rgb(61, 61, 63);
+  --palette-slotcardfree-edge: rgb(134, 239, 172);
+  --palette-slotcardfree-edge-glass: rgb(134, 239, 172);
+  --palette-slotcardbooked-edge: rgb(253, 230, 138);
+  --palette-slotcardbooked-edge-glass: rgb(253, 230, 138);
+}

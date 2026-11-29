@@ -1,5 +1,5 @@
 @utility shape-balance-topup-offset { @apply mb-6; }
-@utility tone-userbalance-outlined { @apply bg-userbalance-wash border-userbalance-edge; }
+@utility tone-userbalance-outlined { @apply bg-userbalance-wash border-userbalance-edge glass:bg-userbalance-wash-glass glass:border-userbalance-edge-glass; }
 @utility tone-balancecard-outlined { @apply bg-balancecard-wash border-balancecard-edge; }
 @utility tone-balancerow-soft { @apply text-current hover:bg-balancerow-wash-hover; }
 @utility tone-balanceborder-outline { @apply border-balanceborder-edge; }
@@ -34,7 +34,7 @@
 @utility shape-balance-space-before { @apply mt-4; }
 
 @layer components {
-  .user-balance-card { @apply tone-userbalance-outlined shape-booking-card layout-booking-card effect-booking-card shape-balance-topup-offset; }
+  .user-balance-card { @apply tone-userbalance-outlined shape-booking-card layout-booking-card effect-booking-card shape-balance-topup-offset pattern-glass-panel-hover; }
   .balance-caption { @apply tone-supportmuted-plain shape-balance-caption type-balance-caption; }
   .balance-amount { @apply tone-bookaccent-plain type-balance-amount; }
   .balance-notice { @apply tone-supportsecondary-plain shape-balance-notice type-balance-notice; }
@@ -64,8 +64,5 @@
   .balance-align-right { @apply tone-bookneutral-plain type-balance-align-right; }
   .balance-space-after { @apply tone-bookneutral-plain shape-balance-space-after; }
   .balance-space-before { @apply tone-bookneutral-plain shape-balance-space-before; }
+  .balance-topup-card { @apply tone-glasscard-outlined shape-booking-card layout-booking-card effect-booking-card shape-balance-topup-offset pattern-glass-panel-hover; }
 }
-
-/* Unlayered: перебивает компонентный слой, как utility-класс в мастере. */
-/* carburetor-disable-next-line valid-function-class */
-.booking-card-shell[data-balance-topup] { @apply shape-balance-topup-offset; }

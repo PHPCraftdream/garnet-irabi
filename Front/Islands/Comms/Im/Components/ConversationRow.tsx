@@ -91,6 +91,7 @@ export class ConversationRow extends AntiHookComponent<Props> {
             >
                 <div className="conversation-row-content">
                     <UserAvatar
+                        size="row"
                         name={partnerName}
                         avatar={conv.partner_avatar}
                         disabled={!!conv.partner_is_disabled}

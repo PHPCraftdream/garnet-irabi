@@ -37,7 +37,7 @@
 @utility tone-admindashboardtile-outlined { @apply border-admindashboardtile-edge bg-admindashboardtile-wash hover:border-admindashboardtile-edge-hover hover:bg-admindashboardtile-wash-hover; }
 
 @layer components {
-  .admin-dash-card { @apply tone-cardsurface-outlined shape-admin-dashboard-card; }
+  .admin-dash-card { @apply tone-glasscard-outlined shape-admin-dashboard-card pattern-glass-panel-hover; }
   .admin-home-card-title { @apply tone-supportsecondary-plain type-admin-dashboard-title; }
   .admin-home-card-title-mb { @apply tone-supportsecondary-plain type-admin-dashboard-title shape-admin-dashboard-title-spaced; }
   .admin-dashboard { @apply tone-widgetneutral-plain shape-admin-dashboard-rows; }

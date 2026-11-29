@@ -90,8 +90,7 @@ export const UpcomingBookings: React.FC<{bookings: BookingItem[]}> = ({bookings}
                 <p className="user-dash-empty-label">{dashStartLearning()}</p>
                 <a
                     href={appUrl('/slots')}
-                    className="primary-action-button"
-                    data-user-dash-compact="true"
+                    className="compact-primary-action"
                 >
                     {menuBrowseSlots()}
                 </a>

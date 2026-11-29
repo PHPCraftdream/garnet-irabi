@@ -35,7 +35,7 @@ class SlotTeaserRow extends AntiHookComponent<{slot: SlotTeaser; onBook: (id: nu
                 <button
                     type="button"
                     onClick={this.handleBook}
-                    className="primary-action-button" data-user-dash-compact="nowrap"
+                    className="compact-primary-action"
                     data-test-id="book-btn"
                 >
                     {t.Slot_Book()}

@@ -70,7 +70,7 @@ export const BookingsFilterTabs: React.FC<Props> = ({
         );
     }
     return (
-    <div className="section-soft" data-bookings-filters>
+    <div className="bookings-filters-panel">
         {title && <h2>{title}</h2>}
         <div className="booking-card-filter-row" role="tablist" data-test-id="bookings-filters">
             {tabs}

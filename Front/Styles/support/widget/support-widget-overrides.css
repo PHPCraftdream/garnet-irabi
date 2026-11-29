@@ -1,26 +1,12 @@
-/* Unlayered integration overrides retain precedence over component layers. */
-/* carburetor-disable-next-line valid-function-class */
-.conversation-row-content > :first-child { @apply mt-0.5; }
-
-@media (max-width: 767px) {
-  /* carburetor-disable-next-line valid-function-class */
-  .im-conversation-list,
-  .comms-page-layout .support-list-panel { width: 100%; }
-  /* carburetor-disable-next-line valid-function-class */
-  .comms-page-layout { @apply flex-col gap-3; min-height: 0; }
-  /* carburetor-disable-next-line valid-function-class */
-  .comms-page-thread { width: 100%; }
-  /* carburetor-disable-next-line valid-function-class */
-  .comms-page-layout[data-detail="true"] .im-conversation-list,
-  .comms-page-layout[data-detail="true"] .support-list-panel,
-  .comms-page-layout[data-detail="false"] .comms-page-thread { display: none; }
-}
-
-/* carburetor-disable-next-line valid-function-class */
-.admin-bookings-filters[data-support-filters] { @apply mt-3; }
-
-/* carburetor-disable-next-line valid-function-class */
-.im-page-fab, .im-page-fab:hover { color: var(--color-on-surface); }
+/* Mobile layout of the comms page: the list and the thread alternate, the detail flag sits on the layout. */
+@utility shape-comms-mobile-list { @apply max-md:w-full; }
+@utility layout-comms-mobile-list { @apply max-md:[.comms-page-layout[data-detail=true]_&]:hidden; }
+@utility layout-comms-mobile-page { @apply max-md:flex-col max-md:gap-3; }
+@utility shape-comms-mobile-page { @apply max-md:min-h-0; }
+@utility shape-comms-mobile-thread { @apply max-md:w-full; }
+@utility layout-comms-mobile-thread { @apply max-md:[.comms-page-layout[data-detail=false]_&]:hidden; }
+@utility shape-support-filters-gap { @apply mt-3; }
+@utility shape-profile-about { @apply mb-8; }
 
 @utility shape-admin-comments-pager-bottom { @apply mt-3; }
 @utility type-admin-comments-body { @apply whitespace-pre-wrap; }
@@ -99,7 +85,7 @@
   .my-reviews-pager { @apply tone-widgetneutral-plain shape-my-reviews-pager; }
   .my-reviews-list { @apply tone-widgetneutral-plain shape-my-reviews-list; }
   .profile-slot-seats { @apply tone-supportmuted-plain type-widget-im-unread shape-profile-slot-offset; }
-  .profile-slot-book { @apply tone-settingssave-outlined layout-compact-action shape-confirm-button type-confirm-button behavior-compact-action effect-compact-action effect-primary-action-shadow motion-compact-action; }
+  .profile-slot-book { @apply tone-glassprimary-solid layout-compact-action shape-confirm-button type-confirm-button behavior-compact-action effect-compact-action effect-primary-action-shadow motion-compact-action pattern-glass-button-primary; }
   .review-section { @apply tone-widgetneutral-plain shape-review-section; }
   .review-heading { @apply tone-widgetneutral-plain shape-review-heading; }
   .review-notice {
@@ -126,15 +112,7 @@
   .admin-comments-author-muted { @apply tone-supportmuted-plain; }
 }
 
-/* Shared component overrides retain their unlayered precedence. */
-/* carburetor-disable-next-line valid-function-class */
-.slot-remove-btn[data-comment-action="offset"] { @apply ml-2; }
-
-/* The unlayered border override must outrank the field Tone. */
-/* carburetor-disable-next-line valid-function-class */
-.admin-support-internal-input { @apply border-default focus:border-strong; }
-
-/* carburetor-disable-next-line valid-function-class */
-.section-soft[data-profile-about] { @apply mb-8; }
-/* carburetor-disable-next-line valid-function-class */
-.primary-action-button[data-profile-size="compact"] { @apply shape-compact-action type-compact-action; }
+@layer components {
+  .support-filters-panel { @apply tone-supportinherit-plain layout-admin-bookings-filters shape-admin-bookings-filters shape-support-filters-gap; }
+  .profile-about-panel { @apply tone-sectionsoft-panel shape-section-soft shape-profile-about shape-glass-panel effect-glass-section; }
+}

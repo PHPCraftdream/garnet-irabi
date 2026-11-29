@@ -310,7 +310,7 @@ class ExpertSlotsView extends AntiHookComponent<ViewProps> {
                 <PageHeader title={t.Teaching_Slots_Title()} icon={PAGE_ICON} />
 
                 {props.isApproved === false && (
-                    <div className="section-soft" data-expert-slots="pending" data-test-id="expert-pending-approval">
+                    <div className="expert-slots-pending-panel" data-test-id="expert-pending-approval">
                         {t.Expert_PendingApproval()}
                     </div>
                 )}
@@ -379,7 +379,7 @@ class ExpertSlotsView extends AntiHookComponent<ViewProps> {
     private renderCalendar(slots: Slot[]) {
         return (
             <>
-                <div className="section-soft" data-expert-slots="calendar">
+                <div className="expert-slots-calendar-panel">
                     <TimezoneNotice infoOnly />
 
                     <ExpertCalendar

@@ -1,5 +1,5 @@
 @utility tone-userdashbadge-soft { @apply bg-userdashbadge-wash text-userdashbadge-ink; }
-@utility tone-userdashempty-outlined { @apply bg-userdashempty-wash border-userdashempty-edge; }
+@utility tone-userdashempty-outlined { @apply bg-userdashempty-wash border-userdashempty-edge glass:bg-userdashempty-wash-glass glass:border-userdashempty-edge-glass; }
 @utility layout-user-dash-section-header { @apply flex items-center justify-between; }
 @utility shape-user-dash-section-header { @apply mb-3; }
 /* ! нужен: unlayered h2 { text-xl } сильнее @layer components. */
@@ -15,9 +15,6 @@
 @utility shape-user-dash-stat-label { @apply mt-1; }
 @utility shape-user-dash-empty { @apply p-6 rounded-lg border border-dashed; }
 @utility type-user-dash-empty { @apply text-center; }
-@utility shape-user-dash-compact-action { @apply px-2 py-1 rounded; }
-@utility type-user-dash-compact-action { @apply text-xs; }
-@utility type-user-dash-compact-nowrap { @apply whitespace-nowrap; }
 
 @utility shape-user-dash-stats-card { @apply rounded-lg border; }
 @utility layout-user-dash-stats-heading { @apply flex items-center; }
@@ -47,16 +44,16 @@
   .user-dash-section-heading { @apply tone-supportsecondary-plain type-user-dash-section-heading shape-user-dash-section-heading; }
   .user-dash-view-all { @apply tone-bookaccent-plain type-user-dash-view-all; }
   .user-dash-count-badge { @apply tone-userdashbadge-soft layout-user-dash-count-badge shape-user-dash-count-badge type-user-dash-count-badge; }
-  .stat-tile { @apply tone-cardsurface-outlined shape-user-dash-tile type-user-dash-tile; }
+  .stat-tile { @apply tone-glasscard-outlined shape-user-dash-tile type-user-dash-tile pattern-glass-panel; }
   .user-dash-stat-value { @apply tone-bookaccent-plain type-user-dash-stat-value; }
   .user-dash-stat-value[data-tone="success"] { @apply tone-moneybalance-plain; }
   .user-dash-stat-value[data-tone="warning"] { @apply tone-bookwarning-plain; }
   .user-dash-stat-value[data-tone="danger"] { @apply tone-externaldanger-plain; }
   .user-dash-stat-value[data-tone="muted"] { @apply tone-supportmuted-plain; }
   .user-dash-stat-label { @apply tone-supportmuted-plain type-user-dash-row-small shape-user-dash-stat-label; }
-  .empty-state-card { @apply tone-userdashempty-outlined shape-user-dash-empty type-user-dash-empty; }
+  .empty-state-card { @apply tone-userdashempty-outlined shape-user-dash-empty type-user-dash-empty pattern-glass-panel; }
   .user-dash-muted { @apply tone-supportmuted-plain; }
-  .user-dash-stats-card { @apply tone-cardsurface-outlined shape-user-dash-stats-card; }
+  .user-dash-stats-card { @apply tone-glasscard-outlined shape-user-dash-stats-card pattern-glass-panel; }
   .user-dash-stats-heading { @apply tone-balanceborder-outline layout-user-dash-stats-heading shape-user-dash-stats-heading; }
   .user-dash-stats-title { @apply tone-widgetim-plain type-user-dash-stats-heading; }
   .user-dash-expert-grid { @apply tone-widgetneutral-plain layout-user-dash-expert-grid shape-user-dash-stats-grid; }
@@ -73,10 +70,3 @@
   .user-dash-slot-aside { @apply tone-widgetneutral-plain layout-user-dash-slot-aside; }
   .user-dash-slot-cost { @apply tone-supportsecondary-plain type-user-dash-slot-cost; }
 }
-
-/* Unlayered: перебивает компонентный слой, как utility-класс в мастере. */
-/* carburetor-disable-next-line valid-function-class */
-.primary-action-button[data-user-dash-compact] { @apply shape-user-dash-compact-action type-user-dash-compact-action; color: var(--color-accent-text); }
-/* Unlayered: перебивает компонентный слой, как utility-класс в мастере. */
-/* carburetor-disable-next-line valid-function-class */
-.primary-action-button[data-user-dash-compact="nowrap"] { @apply type-user-dash-compact-nowrap; }

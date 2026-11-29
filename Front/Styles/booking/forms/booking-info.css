@@ -29,6 +29,9 @@
 @utility type-book-summary-badge { @apply font-semibold leading-normal tracking-wide; font-size: 0.6875rem; }
 
 @utility tone-bookcancel-outlined { @apply bg-bookcancel-wash border-bookcancel-edge; }
+@utility tone-glassbookdismiss-outlined {
+  @apply border-glassbookdismiss-edge text-glassbookdismiss-ink bg-transparent [&:hover]:border-glassbookdismiss-edge-hover [&:hover]:text-glassbookdismiss-ink-hover [&:hover]:bg-glassbookdismiss-wash-hover glass:border-glassbookdismiss-edge-glass;
+}
 @utility tone-bookdismiss-outlined {
   @apply border-bookdismiss-edge text-bookdismiss-ink bg-transparent [&:hover]:border-bookdismiss-edge-hover [&:hover]:text-bookdismiss-ink-hover [&:hover]:bg-bookdismiss-wash-hover;
 }
@@ -89,7 +92,7 @@
   .booking-dialog-error-funds { @apply tone-externaldanger-plain type-book-place shape-book-dialog-error layout-book-dialog-funds; }
   .booking-dialog-error-shake { @apply tone-externaldanger-plain type-book-place shape-book-dialog-error layout-book-dialog-funds motion-book-dialog-shake; }
   .booking-dialog-actions { @apply tone-bookneutral-plain layout-book-dialog-actions; }
-  .booking-cancel-dismiss-regular { @apply tone-bookdismiss-outlined layout-compact-action shape-confirm-button type-confirm-button behavior-compact-action effect-compact-action motion-compact-action; }
+  .booking-cancel-dismiss-regular { @apply tone-glassbookdismiss-outlined layout-compact-action shape-confirm-button type-confirm-button behavior-compact-action effect-compact-action motion-compact-action pattern-glass-button; }
   .booking-cancel-panel { @apply tone-bookcancel-outlined shape-book-cancel-panel; }
   .booking-cancel-money-muted { @apply tone-supportmuted-plain type-book-summary-note; }
   .booking-cancel-money-warning { @apply tone-bookwarning-plain type-book-summary-note; }
@@ -99,7 +102,7 @@
   .booking-cancel-label { @apply tone-supportsecondary-plain type-book-place shape-book-cancel-label layout-book-cancel-label; }
   .booking-cancel-input { @apply tone-garnetfield-outlined shape-native-control shape-native-field layout-native-select type-native-select focus-native-select motion-native-select; }
   .booking-cancel-actions { @apply tone-bookneutral-plain layout-book-cancel-actions; }
-  .booking-cancel-dismiss { @apply tone-bookdismiss-outlined layout-compact-action shape-compact-action type-compact-action behavior-compact-action effect-compact-action motion-compact-action; }
+  .booking-cancel-dismiss { @apply tone-glassbookdismiss-outlined layout-compact-action shape-compact-action type-compact-action behavior-compact-action effect-compact-action motion-compact-action pattern-glass-button; }
   .booking-summary-slot { @apply tone-booksummary-soft shape-book-summary-panel; }
   .booking-summary-time { @apply tone-bookneutral-plain type-book-summary-time; }
   .booking-summary-expert { @apply tone-supportsecondary-plain type-book-place; }

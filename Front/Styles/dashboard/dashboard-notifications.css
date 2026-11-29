@@ -8,7 +8,7 @@
 @utility motion-dashboard-notification { @apply transition-colors; }
 
 @layer components {
-  .dashboard-notifications { @apply layout-dashboard-notifications tone-dashneutral-plain; }
+  .dashboard-notifications { @apply layout-dashboard-notifications tone-glassplain-outlined pattern-glass-panel; }
   .dashboard-support-notification { @apply shape-dashboard-notification layout-dashboard-notification type-dashboard-notification motion-dashboard-notification tone-dashwarn-outlined; }
   .dashboard-message-notification { @apply shape-dashboard-notification layout-dashboard-notification type-dashboard-notification motion-dashboard-notification tone-dashaccent-outlined; }
 }

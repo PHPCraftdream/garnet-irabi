@@ -147,7 +147,7 @@ export const UserHeaderActions: React.FC<Props> = (props) => {
             {createTicketUrl && (
                 <button
                     type="button"
-                    className="compact-outline-action" data-user-action="offset"
+                    className="inline-compact-action"
                     data-test-id={`write-to-user-${account.id}`}
                     onClick={props.onWrite}
                 >
@@ -157,7 +157,7 @@ export const UserHeaderActions: React.FC<Props> = (props) => {
             {photo && (
                 <button
                     type="button"
-                    className="slot-remove-btn" data-user-action="offset"
+                    className="inline-remove-action"
                     data-test-id={`remove-user-photo-${account.id}`}
                     onClick={props.onRemovePhoto}
                     disabled={photoRemovePending}

@@ -1,0 +1,466 @@
+/* Roles of the app's own families. Every role reads a palette token; the dark theme is the role overrides in
+   common-theme-dark.css. The reset below leaves only the roles declared here and in the framework modules. */
+
+@theme inline reference {
+  --color-*: initial;
+}
+
+@theme static {
+  --color-lightbox-fill: var(--palette-lightbox-backdrop);
+  --color-lightbox-wash: var(--palette-lightbox-overlay);
+  --color-lightbox-wash-hover: var(--palette-lightbox-overlay-hover);
+  --color-lightbox-ink: var(--palette-lightbox-white);
+
+  --color-attachment-edge: var(--palette-border);
+  --color-attachment-edge-hover: var(--palette-accent);
+  --color-attachment-wash: var(--palette-bg-surface-alt);
+  --color-attachment-ink: var(--palette-text-muted);
+
+  --color-pick-wash: var(--palette-pick-nav);
+  --color-pick-wash-hover: var(--palette-pick-nav-hover);
+  --color-pick-ink: var(--palette-pick-white);
+
+  --color-pickdanger-wash: var(--palette-danger-subtle);
+  --color-pickdanger-wash-hover: var(--palette-danger-subtle);
+  --color-pickdanger-ink: var(--palette-danger);
+
+  --color-pickneutral-wash: var(--palette-bg-surface-alt);
+  --color-pickneutral-wash-hover: var(--palette-bg-surface-hover);
+  --color-pickneutral-ink: var(--palette-text-primary);
+
+  --color-adminstatusempty-edge: var(--palette-border);
+  --color-adminstatusempty-ink: var(--palette-text-secondary);
+
+  --color-adminstatusemptyhover-edge: var(--palette-border);
+  --color-adminstatusemptyhover-ink: var(--palette-text-secondary);
+  --color-adminstatusemptyhover-wash-hover: var(--palette-bg-surface-hover);
+
+  --color-userprofileadmin-edge: var(--palette-border);
+  --color-userprofileadmin-ink: var(--palette-text-muted);
+  --color-userprofileadmin-ink-hover: var(--palette-accent);
+  --color-userprofileadmin-edge-hover: var(--palette-accent);
+
+  --color-recipienttrigger-wash-hover: var(--palette-bg-surface-hover);
+  --color-recipienttrigger-edge-focus: var(--palette-accent);
+
+  --color-recipientsearch-ink-placeholder: var(--palette-text-muted);
+
+  --color-recipientoption-ink: var(--palette-text-primary);
+  --color-recipientoption-wash-hover: var(--palette-accent-subtle);
+
+  --color-widgetfab-wash: var(--palette-bg-surface-alt);
+  --color-widgetfab-ink: var(--palette-text-primary);
+  --color-widgetfab-wash-hover: var(--palette-bg-surface-hover);
+
+  --color-adminattachmenticon-ink: var(--palette-text-muted);
+  --color-adminattachmenticon-wash: var(--palette-bg-surface-hover);
+
+  --color-adminattachmentrow-edge: var(--palette-border);
+  --color-adminattachmentrow-wash: var(--palette-bg-surface);
+  --color-adminattachmentrow-edge-hover: var(--palette-accent);
+
+  --color-widgethistory-wash-hover: var(--palette-bg-surface-hover);
+
+  --color-ticketrowactive-edge: var(--palette-border-subtle);
+  --color-ticketrowactive-wash: var(--palette-accent-subtle);
+  --color-ticketrowactive-wash-hover: var(--palette-accent-subtle);
+  --color-ticketrowactive-wash-focus: var(--palette-accent-subtle);
+
+  --color-ticketrowidle-edge: var(--palette-border-subtle);
+  --color-ticketrowidle-wash-hover: var(--palette-bg-surface-hover);
+
+  --color-adminticketrole-wash: var(--palette-border);
+  --color-adminticketrole-ink: var(--palette-text-secondary);
+
+  --color-adminstatusactive-edge: var(--palette-accent);
+  --color-adminstatusactive-wash: var(--palette-accent);
+  --color-adminstatusactive-wash-hover: var(--palette-accent-hover);
+  --color-adminstatusactive-ink: var(--palette-accent-text);
+
+  --color-admininternal-edge: var(--palette-border);
+  --color-admininternal-wash: var(--palette-warning-subtle);
+  --color-admininternal-ink: var(--palette-text-primary);
+
+  --color-adminhistory-ink: var(--palette-text-muted);
+  --color-adminhistory-ink-hover: var(--palette-text-secondary);
+
+  --color-ticketstatusblue-wash: var(--palette-status-blue-bg);
+  --color-ticketstatusblue-ink: var(--palette-status-blue);
+
+  --color-ticketstatuscyan-wash: var(--palette-status-cyan-bg);
+  --color-ticketstatuscyan-ink: var(--palette-status-cyan);
+
+  --color-ticketstatusyellow-wash: var(--palette-status-yellow-bg);
+  --color-ticketstatusyellow-ink: var(--palette-status-yellow);
+
+  --color-ticketstatusorange-wash: var(--palette-status-orange-bg);
+  --color-ticketstatusorange-ink: var(--palette-status-orange);
+
+  --color-ticketstatusred-wash: var(--palette-status-red-bg);
+  --color-ticketstatusred-ink: var(--palette-status-red);
+
+  --color-ticketstatuspurple-wash: var(--palette-status-purple-bg);
+  --color-ticketstatuspurple-ink: var(--palette-status-purple);
+
+  --color-ticketstatusgreen-wash: var(--palette-status-green-bg);
+  --color-ticketstatusgreen-ink: var(--palette-status-green);
+
+  --color-ticketstatusgray-wash: var(--palette-status-gray-bg);
+  --color-ticketstatusgray-ink: var(--palette-status-gray);
+
+  --color-imback-edge: var(--palette-border);
+  --color-imback-wash: var(--palette-bg-surface-alt);
+  --color-imback-ink: var(--palette-accent);
+
+  --color-recipienttrigger-edge: var(--palette-border-strong);
+  --color-recipienttrigger-wash: var(--palette-bg-surface);
+  --color-recipienttrigger-ink: var(--palette-text-primary);
+
+  --color-recipientsearch-wash: var(--palette-bg-surface-alt);
+  --color-recipientsearch-ink: var(--palette-text-primary);
+
+  --color-recipientaccent-wash: var(--palette-accent-subtle);
+  --color-recipientaccent-ink: var(--palette-accent);
+
+  --color-widgetim-edge: var(--palette-border);
+  --color-widgetim-wash: var(--palette-bg-surface-alt);
+  --color-widgetim-wash-hover: var(--palette-bg-surface-hover);
+  --color-widgetim-ink: var(--palette-text-primary);
+
+  --color-widgetmessage-wash: var(--palette-bg-surface-hover);
+  --color-widgetmessage-ink: var(--palette-text-primary);
+
+  --color-reviewaccent-edge: var(--palette-accent);
+  --color-reviewaccent-wash: var(--palette-bg-surface-alt);
+
+  --color-profileavatar-wash: var(--palette-accent-subtle);
+  --color-profileavatar-ink: var(--palette-text-muted);
+
+  --color-widgetown-wash: var(--palette-accent-subtle);
+  --color-widgetown-ink: var(--palette-text-primary);
+
+  --color-newsaccent-ink: var(--palette-accent);
+
+  --color-newsneutral-edge: var(--palette-border);
+
+  --color-dashwarn-edge: var(--palette-border);
+  --color-dashwarn-wash: var(--palette-warning-subtle);
+  --color-dashwarn-wash-hover: var(--palette-bg-surface-hover);
+  --color-dashwarn-ink: var(--palette-warning);
+
+  --color-dashaccent-edge: var(--palette-border);
+  --color-dashaccent-wash: var(--palette-accent-subtle);
+  --color-dashaccent-wash-hover: var(--palette-bg-surface-hover);
+  --color-dashaccent-ink: var(--palette-accent);
+
+  --color-slotaccent-wash: var(--palette-accent-subtle);
+
+  --color-slotsurface-wash: var(--palette-bg-surface-alt);
+
+  --color-slotborder-edge: var(--palette-border);
+
+  --color-slotlink-ink: var(--palette-accent);
+
+  --color-slotformatonline-wash: var(--palette-status-green-bg);
+  --color-slotformatonline-ink: var(--palette-status-green);
+
+  --color-slotformatoffline-wash: var(--palette-status-orange-bg);
+  --color-slotformatoffline-ink: var(--palette-status-orange);
+
+  --color-slotpanel-wash: var(--palette-bg-surface-alt);
+  --color-slotpanel-edge: var(--palette-border);
+
+  --color-slotstatusdanger-wash: var(--palette-status-red-bg);
+  --color-slotstatusdanger-ink: var(--palette-status-red);
+
+  --color-slotstatusinfo-wash: var(--palette-status-blue-bg);
+  --color-slotstatusinfo-ink: var(--palette-status-blue);
+
+  --color-slotclose-ink: var(--palette-text-muted);
+  --color-slotclose-ink-hover: var(--palette-text-primary);
+
+  --color-slothead-wash: var(--palette-bg-surface);
+  --color-slothead-edge: var(--palette-border);
+
+  --color-bookaccent-ink: var(--palette-accent);
+
+  --color-booksurface-wash: var(--palette-bg-surface-alt);
+
+  --color-bookrefund-wash: var(--palette-bookrefund-wash);
+  --color-bookrefund-ink: var(--palette-accent);
+
+  --color-bookwarning-ink: var(--palette-warning);
+
+  --color-booksummary-wash: var(--palette-accent-subtle);
+
+  --color-bookneutral-wash-hover: var(--palette-bg-surface-hover);
+
+  --color-bookcancel-edge: var(--palette-border);
+  --color-bookcancel-wash: var(--palette-bg-surface-alt);
+
+  --color-booktitle-ink: var(--palette-text-primary);
+
+  --color-bookclose-ink: var(--palette-text-muted);
+  --color-bookclose-ink-hover: var(--palette-text-primary);
+
+  --color-bookdismiss-edge: var(--palette-border-strong);
+  --color-bookdismiss-edge-hover: var(--palette-gray-400);
+  --color-bookdismiss-ink: var(--palette-text-muted);
+  --color-bookdismiss-ink-hover: var(--palette-text-secondary);
+  --color-bookdismiss-wash-hover: var(--palette-bg-surface-hover);
+
+  --color-weekempty-ink: var(--palette-weekempty-ink);
+
+  --color-weekborder-edge: var(--palette-border);
+
+  --color-weekaccent-ink: var(--palette-accent);
+
+  --color-weekcurrent-wash: var(--palette-accent);
+  --color-weekcurrent-ink: var(--palette-accent-text);
+
+  --color-welcomeavatar-wash: var(--palette-accent-subtle);
+  --color-welcomeavatar-ink: var(--palette-accent);
+
+  --color-welcomeimage-edge: var(--palette-border);
+
+  --color-welcomeaccent-ink: var(--palette-accent);
+
+  --color-welcomeuser-wash: var(--palette-status-blue-bg);
+  --color-welcomeuser-ink: var(--palette-status-blue);
+
+  --color-welcomeexpert-wash: var(--palette-status-green-bg);
+  --color-welcomeexpert-ink: var(--palette-status-green);
+
+  --color-welcomemoderator-wash: var(--palette-status-purple-bg);
+  --color-welcomemoderator-ink: var(--palette-status-purple);
+
+  --color-welcomeowner-wash: var(--palette-status-yellow-bg);
+  --color-welcomeowner-ink: var(--palette-status-yellow);
+
+  --color-welcomeadmin-wash: var(--palette-status-red-bg);
+  --color-welcomeadmin-ink: var(--palette-status-red);
+
+  --color-slotpartlink-ink: var(--palette-accent);
+
+  --color-slotpartpanel-edge: var(--palette-accent);
+  --color-slotpartpanel-wash: var(--palette-bg-surface-alt);
+
+  --color-slotbookinfo-wash: var(--palette-status-blue-bg);
+  --color-slotbookinfo-ink: var(--palette-status-blue);
+
+  --color-slotbooksuccess-wash: var(--palette-status-green-bg);
+  --color-slotbooksuccess-ink: var(--palette-status-green);
+
+  --color-slotbookdanger-wash: var(--palette-status-red-bg);
+  --color-slotbookdanger-ink: var(--palette-status-red);
+
+  --color-slotbookwarning-wash: var(--palette-status-yellow-bg);
+  --color-slotbookwarning-ink: var(--palette-status-yellow);
+
+  --color-slotbooknotice-wash: var(--palette-status-orange-bg);
+  --color-slotbooknotice-ink: var(--palette-status-orange);
+
+  --color-slotbookspecial-wash: var(--palette-status-purple-bg);
+  --color-slotbookspecial-ink: var(--palette-status-purple);
+
+  --color-slotbookactive-wash: var(--palette-status-cyan-bg);
+  --color-slotbookactive-ink: var(--palette-status-cyan);
+
+  --color-slotbookmuted-wash: var(--palette-status-gray-bg);
+  --color-slotbookmuted-ink: var(--palette-status-gray);
+
+  --color-slotaction-fill: var(--palette-accent);
+  --color-slotaction-fill-hover: var(--palette-accent-hover);
+  --color-slotaction-on-fill: var(--palette-accent-text);
+
+  --color-filteridle-wash: var(--palette-bg-surface-hover);
+  --color-filteridle-ink: var(--palette-text-secondary);
+  --color-filteridle-ink-hover: var(--palette-text-primary);
+
+  --color-filteractive-wash: var(--palette-accent);
+  --color-filteractive-wash-hover: var(--palette-accent-hover);
+  --color-filteractive-wash-focus: var(--palette-accent-hover);
+  --color-filteractive-wash-active: var(--palette-accent-hover);
+  --color-filteractive-ink: var(--palette-accent-text);
+  --color-filteractive-edge: var(--palette-accent);
+  --color-filteractive-ink-subtle: var(--palette-filteractive-ink-subtle);
+
+  --color-filterfield-wash: var(--palette-bg-surface);
+  --color-filterfield-ink: var(--palette-text-primary);
+  --color-filterfield-ink-subtle: var(--palette-text-muted);
+  --color-filterfield-edge: var(--palette-border-strong);
+  --color-filterfield-edge-focus: var(--palette-accent);
+
+  --color-adminsupportinput-ink: var(--palette-text-primary);
+  --color-adminsupportinput-wash: var(--palette-bg-surface);
+  --color-adminsupportinput-edge: var(--palette-border);
+  --color-adminsupportinput-edge-focus: var(--palette-border-strong);
+  --color-adminsupportinput-ink-placeholder: var(--palette-text-muted);
+
+  --color-filtercount-wash: var(--palette-bg-surface-alt);
+  --color-filtercount-ink: var(--palette-text-muted);
+
+  --color-filtercountactive-wash: var(--palette-filtercount-white);
+  --color-filtercountactive-ink: var(--palette-accent-text);
+
+  --color-batchexisting-ink: var(--palette-text-secondary);
+  --color-batchexisting-wash: var(--palette-bg-surface-hover);
+
+  --color-batchrowwarning-wash: var(--palette-amber-50);
+
+  --color-batchremove-edge: var(--palette-red-300);
+  --color-batchremove-edge-hover: var(--palette-red-600);
+  --color-batchremove-ink: var(--palette-red-600);
+  --color-batchremove-ink-hover: var(--palette-white);
+  --color-batchremove-wash-hover: var(--palette-red-600);
+
+  --color-batchavailable-wash: var(--palette-status-green-bg);
+  --color-batchavailable-ink: var(--palette-status-green);
+
+  --color-batchrestricted-wash: var(--palette-status-red-bg);
+  --color-batchrestricted-ink: var(--palette-status-red);
+
+  --color-batchproposed-wash: var(--palette-status-blue-bg);
+  --color-batchproposed-ink: var(--palette-status-blue);
+
+  --color-batchtable-edge: var(--palette-border);
+  --color-batchtable-ink: var(--palette-text-secondary);
+  --color-batchtable-wash: var(--palette-bg-surface-alt);
+
+  --color-batchtitle-ink: var(--palette-text-primary);
+
+  --color-batchclose-ink: var(--palette-text-muted);
+  --color-batchclose-ink-hover: var(--palette-text-primary);
+
+  --color-expertcardcancelled-wash: var(--palette-bg-surface-hover);
+  --color-expertcardcancelled-ink: var(--palette-text-secondary);
+
+  --color-editslotnotice-wash: var(--palette-bg-surface-alt);
+
+  --color-expertslotpending-edge: var(--palette-warning);
+
+  --color-externaldanger-ink: var(--palette-danger);
+
+  --color-externalprimary-fill: var(--palette-accent);
+  --color-externalprimary-fill-hover: var(--palette-accent-hover);
+  --color-externalprimary-on-fill: var(--palette-accent-text);
+
+  --color-slotpageaccent-ink: var(--palette-accent);
+  --color-slotpageaccent-ink-hover: var(--palette-accent-hover);
+
+  --color-calnav-wash: var(--palette-bg-surface-hover);
+  --color-calnav-ink: var(--palette-text-secondary);
+  --color-calnav-ink-hover: var(--palette-text-primary);
+
+  --color-pagerfree-wash: var(--palette-pagerfree-wash);
+  --color-pagerfree-ink: var(--palette-status-green);
+  --color-pagerfree-edge: var(--palette-status-green);
+
+  --color-pagerpending-wash: var(--palette-pagerpending-wash);
+  --color-pagerpending-ink: var(--palette-status-orange);
+  --color-pagerpending-edge: var(--palette-status-orange);
+
+  --color-pagerbooked-wash: var(--palette-pagerbooked-wash);
+  --color-pagerbooked-ink: var(--palette-status-blue);
+  --color-pagerbooked-edge: var(--palette-status-blue);
+
+  --color-pagercompleted-wash: var(--palette-pagercompleted-wash);
+  --color-pagercompleted-ink: var(--palette-status-gray);
+  --color-pagercompleted-edge: var(--palette-status-gray);
+
+  --color-expertfilter-edge: var(--palette-border);
+  --color-expertfilter-ink: var(--palette-text-secondary);
+  --color-expertfilter-wash-hover: var(--palette-bg-surface-hover);
+
+  --color-expertactive-edge: var(--palette-accent);
+  --color-expertactive-ink: var(--palette-accent-text);
+  --color-expertactive-wash: var(--palette-accent);
+  --color-expertactive-wash-hover: var(--palette-accent-hover);
+  --color-expertactive-wash-focus: var(--palette-accent-hover);
+  --color-expertactive-wash-active: var(--palette-accent-hover);
+
+  --color-expertday-wash: var(--palette-accent-subtle);
+
+  --color-expertdayaccent-ink: var(--palette-accent);
+
+  --color-expertedit-ink: var(--palette-accent);
+  --color-expertedit-wash-hover: var(--palette-accent-subtle);
+
+  --color-expertdanger-ink: var(--palette-danger);
+  --color-expertdanger-wash-hover: var(--palette-danger-subtle);
+
+  --color-expertweek-edge: var(--palette-border);
+
+  --color-tokenmuted-edge: var(--palette-border-subtle);
+  --color-tokenmuted-ink-subtle: var(--palette-text-muted);
+
+  --color-usersidle-ink: var(--palette-text-muted);
+  --color-usersidle-ink-hover: var(--palette-text-primary);
+  --color-usersidle-edge-hover: var(--palette-border-strong);
+
+  --color-moneybalance-ink: var(--palette-success);
+
+  --color-admindashboardtile-edge: var(--palette-border-subtle);
+  --color-admindashboardtile-wash: var(--palette-bg-surface-alt);
+  --color-admindashboardtile-edge-hover: var(--palette-border-strong);
+  --color-admindashboardtile-wash-hover: var(--palette-bg-surface);
+
+  --color-bookformexpert-wash: var(--palette-bg-surface-hover);
+
+  --color-userbalance-edge: var(--palette-border);
+  --color-userbalance-wash: var(--palette-accent-subtle);
+
+  --color-balanceborder-edge: var(--palette-border);
+
+  --color-balancecard-wash: var(--palette-bg-surface);
+  --color-balancecard-edge: var(--palette-border);
+
+  --color-balancerow-wash-hover: var(--palette-bg-surface-hover);
+
+  --color-userdashbadge-wash: var(--palette-accent-subtle);
+  --color-userdashbadge-ink: var(--palette-accent);
+
+  --color-userdashempty-wash: var(--palette-bg-surface-alt);
+  --color-userdashempty-edge: var(--palette-border-strong);
+
+  --color-newsarchiveidle-ink: var(--palette-text-muted);
+  --color-newsarchiveidle-ink-hover: var(--palette-text-primary);
+  --color-newsarchiveidle-wash-hover: var(--palette-bg-surface-hover);
+  --color-newsarchiveidle-edge: var(--palette-border);
+
+  --color-expertbookingok-wash: var(--palette-success-subtle);
+  --color-expertbookingok-ink: var(--palette-success);
+
+  --color-entityadmin-edge: var(--palette-border);
+  --color-entityadmin-edge-hover: var(--palette-accent);
+  --color-entityadmin-ink: var(--palette-text-muted);
+  --color-entityadmin-ink-hover: var(--palette-accent);
+
+  --color-glassbookdismiss-edge: var(--palette-border-strong);
+  --color-glassbookdismiss-edge-hover: var(--palette-gray-400);
+  --color-glassbookdismiss-ink: var(--palette-text-muted);
+  --color-glassbookdismiss-ink-hover: var(--palette-text-secondary);
+  --color-glassbookdismiss-wash-hover: var(--palette-bg-surface-hover);
+  --color-glassbookdismiss-edge-glass: var(--palette-glassbookdismiss-edge-glass);
+  --color-glassadminsupportdismiss-edge-glass: var(--palette-glassadminsupportdismiss-edge-glass);
+  --color-bookview-edge-glass: var(--palette-bookview-edge-glass);
+  --color-batchremove-edge-glass: var(--palette-batchremove-edge-glass);
+  --color-userbalance-wash-glass: var(--palette-userbalance-wash-glass);
+  --color-userbalance-edge-glass: var(--palette-userbalance-edge-glass);
+  --color-userdashempty-wash-glass: var(--palette-userdashempty-wash-glass);
+  --color-userdashempty-edge-glass: var(--palette-userdashempty-edge-glass);
+
+  --color-ledgerreference-edge: var(--palette-current);
+  --color-ledgerreference-wash: var(--palette-bg-surface-alt);
+
+  --color-expertpendingpanel-wash: var(--palette-sectionsoft-wash);
+  --color-expertpendingpanel-ink: var(--palette-sectionglow-ink);
+  --color-expertpendingpanel-ink-subtle: var(--palette-sectionglow-edge);
+  --color-expertpendingpanel-edge: var(--palette-warning);
+  --color-expertpendingpanel-edge-glass: var(--palette-sectionsoft-edge-glass);
+  --color-slotcardfree-edge: var(--palette-slotcardfree-edge);
+  --color-slotcardfree-edge-glass: var(--palette-slotcardfree-edge-glass);
+  --color-slotcardbooked-edge: var(--palette-slotcardbooked-edge);
+  --color-slotcardbooked-edge-glass: var(--palette-slotcardbooked-edge-glass);
+  --color-newsfeedcontent-edge: var(--palette-border-subtle);
+}

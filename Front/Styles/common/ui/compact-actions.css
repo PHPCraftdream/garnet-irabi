@@ -1,0 +1,10 @@
+/* Compact action buttons that sit inside admin rows: the warning button at compact size and the two buttons that keep an
+   inline offset from their neighbour. */
+@utility shape-inline-offset { @apply ml-2; }
+
+@layer components {
+  .compact-primary-action { @apply tone-glassprimary-solid layout-compact-action shape-compact-action type-compact-action behavior-compact-action effect-compact-action effect-primary-action-shadow motion-compact-action pattern-glass-button-primary; }
+  .warning-compact-action { @apply tone-fgwarning-outlined layout-compact-action shape-compact-action type-compact-action behavior-compact-action effect-compact-action motion-compact-action pattern-glass-button; }
+  .inline-compact-action { @apply tone-glasscompact-outlined layout-compact-action shape-compact-action shape-inline-offset type-compact-action behavior-compact-action effect-compact-action motion-compact-action pattern-glass-button-frost; }
+  .inline-remove-action { @apply tone-batchremove-outlined layout-compact-action shape-compact-action shape-inline-offset type-compact-action behavior-compact-action effect-compact-action motion-compact-action pattern-glass-button; }
+}

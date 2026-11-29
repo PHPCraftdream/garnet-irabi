@@ -116,8 +116,7 @@ const ExpertActions: React.FC<{expertId: number; isOwnProfile: boolean}> = ({exp
         {isOwnProfile ? (
             <a
                 href={appUrl('/~profile_edit')}
-                className="primary-action-button"
-                data-profile-size="compact"
+                className="compact-primary-action"
                 data-test-id="expert-profile-edit-btn"
             >
                 {actionEdit()}
@@ -125,8 +124,7 @@ const ExpertActions: React.FC<{expertId: number; isOwnProfile: boolean}> = ({exp
         ) : (
             <a
                 href={appUrl(`/im/#to=${expertId}`)}
-                className="primary-action-button"
-                data-profile-size="compact"
+                className="compact-primary-action"
                 data-test-id="expert-profile-message-btn"
             >
                 {iMWriteMessage()}
@@ -239,7 +237,7 @@ const ProfileHeader: React.FC<{
 };
 
 const ProfileBio: React.FC<{bio?: string}> = ({bio}) => bio ? (
-    <div className="section-soft" data-profile-about="true">
+    <div className="profile-about-panel">
         <h4 className="expert-profile-bio-heading">{slotAbout()}</h4>
         <p className="expert-profile-bio-text">{bio}</p>
     </div>

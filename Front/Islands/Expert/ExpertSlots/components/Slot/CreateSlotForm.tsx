@@ -328,8 +328,7 @@ export class CreateSlotForm extends AntiHookComponent<Props> {
                         idPrefix="slot"
                     />
                 </div>
-                {state.serverError && <div className="invalid-feedback"
-                data-slot-error="server">{state.serverError}</div>}
+                {state.serverError && <div className="slot-server-error">{state.serverError}</div>}
                 {this.renderActions(state.submitting)}
             </form>
         );

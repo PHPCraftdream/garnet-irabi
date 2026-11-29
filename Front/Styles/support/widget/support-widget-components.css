@@ -19,7 +19,7 @@
   .admin-support-detail-error { @apply tone-externaldanger-plain shape-admin-support-detail-notice; }
   .admin-support-detail-loading { @apply tone-supportmuted-plain shape-admin-support-detail-notice type-im-recipient-text; }
   .admin-support-stale-warning { @apply tone-widgetneutral-plain shape-admin-support-stale; }
-  .admin-support-stale-dismiss { @apply tone-adminsupportdismiss-outline layout-compact-action shape-confirm-button shape-admin-support-stale-dismiss type-confirm-button behavior-compact-action motion-compact-action; }
+  .admin-support-stale-dismiss { @apply tone-glassadminsupportdismiss-outline layout-compact-action shape-confirm-button shape-admin-support-stale-dismiss type-confirm-button behavior-compact-action motion-compact-action pattern-glass-button; }
   .admin-attachment-panel { @apply tone-supportconv-outlined shape-admin-attachment-panel; }
   .admin-attachment-list { @apply tone-widgetneutral-plain layout-admin-attachment-list; }
   .admin-attachment-icon { @apply tone-adminattachmenticon-soft shape-admin-attachment-thumb layout-admin-attachment-icon; }
@@ -48,7 +48,7 @@
   .admin-support-internal-banner { @apply tone-ticketstatusyellow-soft shape-admin-support-banner type-admin-support-banner; }
   .admin-support-internal-panel { @apply tone-admininternal-outlined shape-admin-support-panel; }
   .admin-support-internal-form-label { @apply tone-bookwarning-plain layout-support-form-label shape-support-form-label type-admin-support-form-label; }
-  .admin-support-internal-input { @apply tone-garnetfield-outlined shape-native-control shape-native-field layout-native-select type-native-select focus-native-select motion-native-select shape-im-thread-input; }
+  .admin-support-internal-input { @apply tone-adminsupportinput-outlined shape-native-control shape-native-field layout-native-select type-native-select focus-native-select motion-native-select shape-im-thread-input; }
   .admin-support-timeline { @apply tone-cardsurface-outlined shape-admin-support-timeline layout-admin-support-timeline; }
   .admin-support-timeline-scroll { @apply tone-widgetneutral-plain shape-admin-support-timeline-scroll layout-im-recipient-list; }
   .admin-support-timeline-empty { @apply tone-supportmuted-plain shape-admin-support-timeline-empty type-admin-support-timeline-empty; }
@@ -63,14 +63,14 @@
   .admin-support-history-time { @apply tone-supportmuted-plain type-admin-support-history-time; }
   .admin-support-history-toggle { @apply tone-adminhistory-plain layout-admin-support-history-toggle type-im-recipient-text; }
   .admin-support-history-chevron { @apply tone-widgetneutral-plain type-widget-im-unread behavior-admin-support-history-chevron; }
-  .support-conv-header { @apply tone-supportconv-outlined shape-im-thread-heading; }
+  .support-conv-header { @apply tone-supportlistheader-outlined shape-im-thread-heading; }
   .support-conv-header-row { @apply tone-widgetneutral-plain layout-support-page-thread-heading; }
   .support-conv-title { @apply tone-widgetim-plain layout-support-page-thread-title type-im-thread-title; }
   .support-conv-meta { @apply tone-supportmuted-plain shape-support-message-time type-widget-im-unread; }
-  .support-list-panel { @apply tone-cardsurface-outlined layout-im-conversation-list shape-im-conversation-list; }
-  .support-list-header { @apply tone-supportconv-outlined shape-im-conversation-list-header; }
-  .support-list-pagination { @apply tone-supportconv-outline shape-support-page-list-pager; }
-  .support-list-pagination-bottom { @apply tone-supportconv-outline shape-support-page-list-pager-bottom; }
+  .support-list-panel { @apply tone-cardsurface-outlined layout-im-conversation-list shape-im-conversation-list shape-comms-mobile-list layout-comms-mobile-list; }
+  .support-list-header { @apply tone-supportlistheader-outlined shape-im-conversation-list-header; }
+  .support-list-pagination { @apply tone-gridborder-outline shape-support-page-list-pager; }
+  .support-list-pagination-bottom { @apply tone-gridborder-outline shape-support-page-list-pager-bottom; }
   .support-ticket-status { @apply tone-ticketstatusgray-soft layout-support-ticket-status shape-support-ticket-status type-support-ticket-status; }
   .support-ticket-status[data-ticket-status="open"] { @apply tone-ticketstatusblue-soft; }
   .support-ticket-status[data-ticket-status="investigation"] { @apply tone-ticketstatuscyan-soft; }
@@ -80,8 +80,8 @@
   .support-ticket-status[data-ticket-status="escalated"] { @apply tone-ticketstatuspurple-soft; }
   .support-ticket-status[data-ticket-status="resolved"] { @apply tone-ticketstatusgreen-soft; }
   .comms-page { @apply tone-widgetneutral-plain shape-im-page; }
-  .comms-page-layout { @apply tone-widgetneutral-plain layout-im-page shape-im-page-layout; }
-  .comms-page-thread { @apply tone-cardsurface-outlined layout-im-page-thread shape-im-page-thread; }
+  .comms-page-layout { @apply tone-widgetneutral-plain layout-im-page shape-im-page-layout layout-comms-mobile-page shape-comms-mobile-page; }
+  .comms-page-thread { @apply tone-cardsurface-outlined layout-im-page-thread shape-im-page-thread shape-comms-mobile-thread layout-comms-mobile-thread; }
   .comms-page-back { @apply tone-imback-outlined layout-im-page-back shape-im-page-back type-im-page-back; }
   .comms-page-empty { @apply tone-supportmuted-plain layout-im-page-empty type-im-recipient-text; }
   .im-page-fab { @apply tone-widgetfab-soft layout-im-page-fab shape-im-page-fab effect-im-page-fab type-im-page-fab motion-support-control; }
@@ -104,7 +104,7 @@
   .im-recipient-option-name { @apply tone-widgetneutral-plain type-conversation-you; }
   .im-new-form { @apply tone-widgetneutral-plain shape-im-new-form layout-im-new-form; }
   .im-new-title { @apply tone-widgetim-plain type-im-new-title; }
-  .im-conversation-list { @apply tone-cardsurface-outlined layout-im-conversation-list shape-im-conversation-list; }
+  .im-conversation-list { @apply tone-cardsurface-outlined layout-im-conversation-list shape-im-conversation-list shape-comms-mobile-list layout-comms-mobile-list; }
   .im-conversation-list-header { @apply tone-supportconv-outlined shape-im-conversation-list-header layout-im-conversation-list-header; }
   .im-conversation-create { @apply tone-settingssave-outlined shape-im-conversation-create type-im-conversation-create motion-support-control; }
   .im-thread-heading { @apply tone-supportconv-outlined shape-im-thread-heading layout-widget-inline-actions; }

@@ -207,7 +207,7 @@ export class EditSlotModal extends AntiHookComponent<Props> {
             <ModalShell title={t.Slot_EditTitle()} testId="edit-slot-modal" onClose={onClose}>
                 {locked && <div className="edit-slot-locked"
                 data-test-id="edit-slot-locked-notice">{t.Slot_EditLockedNotice()}</div>}
-                {state.error && <div className="invalid-feedback" data-slot-error="server">{state.error}</div>}
+                {state.error && <div className="slot-server-error">{state.error}</div>}
                 {this.renderFields(state, locked)}
                 {this.renderActions(state.sending)}
             </ModalShell>

@@ -5,8 +5,8 @@ import {UserX} from 'lucide-react';
 interface Props {
     name: string;
     avatar?: string | null;
-    /** sm → 36px (lists/headers), lg → 80px (profile cards). */
-    size?: 'sm' | 'lg';
+    /** sm → 36px (lists/headers), lg → 80px (profile cards), row → sm with a small top offset (conversation rows). */
+    size?: 'sm' | 'lg' | 'row';
     testId?: string;
     /** Blocked account → show a neutral placeholder icon, never the real photo. */
     disabled?: boolean;
@@ -38,7 +38,7 @@ export class UserAvatar extends AntiHookComponent<Props> {
         if (disabled) {
             return (
                 <div
-                    className={size === 'lg' ? 'avatar-circle-lg' : 'avatar-circle'}
+                    className={size === 'lg' ? 'avatar-circle-lg' : size === 'row' ? 'avatar-row-circle' : 'avatar-circle'}
                     data-test-id={testId ? `${testId}-disabled` : undefined}
                     title={name}
                 >
@@ -52,14 +52,14 @@ export class UserAvatar extends AntiHookComponent<Props> {
                 <img
                     src={avatar}
                     alt={name}
-                    className={size === 'lg' ? 'avatar-circle-lg-img' : 'avatar-circle-img'}
+                    className={size === 'lg' ? 'avatar-circle-lg-img' : size === 'row' ? 'avatar-row-img' : 'avatar-circle-img'}
                     data-test-id={testId}
                 />
             );
         }
         return (
             <div
-                className={size === 'lg' ? 'avatar-circle-lg' : 'avatar-circle'}
+                className={size === 'lg' ? 'avatar-circle-lg' : size === 'row' ? 'avatar-row-circle' : 'avatar-circle'}
                 data-test-id={testId ? `${testId}-fallback` : undefined}
             >
                 {initialsOf(name)}

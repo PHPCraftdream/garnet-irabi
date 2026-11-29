@@ -11,6 +11,8 @@
   .booking-card-filter-row { @apply tone-bookneutral-plain layout-slot-status-filters; }
 }
 
-/* Unlayered отступ секции сильнее слоя components. */
-/* carburetor-disable-next-line valid-function-class */
-.section-soft[data-bookings-filters] { @apply mb-4; }
+@utility shape-bookings-filters-gap { @apply mb-4; }
+
+@layer components {
+  .bookings-filters-panel { @apply tone-sectionsoft-panel shape-section-soft shape-bookings-filters-gap shape-glass-panel effect-glass-section; }
+}

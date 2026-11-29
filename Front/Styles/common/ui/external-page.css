@@ -21,8 +21,8 @@
 @layer components {
   .external-page { @apply shape-external-page tone-externalneutral-plain; }
   .external-heading { @apply shape-external-heading type-external-heading tone-supportsecondary-plain; }
-  .external-primary-action { @apply tone-externalprimary-solid layout-external-button shape-external-button type-external-button behavior-external-button effect-external-button motion-external-button effect-primary-action-shadow; }
-  .external-secondary-action { @apply tone-confirmsecondary-solid layout-external-button shape-external-button type-external-button behavior-external-button effect-external-button motion-external-button; }
+  .external-primary-action { @apply tone-glassprimary-solid layout-external-button shape-external-button type-external-button behavior-external-button effect-external-button motion-external-button effect-primary-action-shadow pattern-glass-button-primary; }
+  .external-secondary-action { @apply tone-glasssecondary-solid layout-external-button shape-external-button type-external-button behavior-external-button effect-external-button motion-external-button pattern-glass-button-frost; }
   .external-invalid { @apply tone-externaldanger-plain; }
   .external-description { @apply tone-supportmuted-plain; }
   .external-details { @apply shape-external-details type-external-details tone-externalneutral-plain; }

@@ -102,7 +102,7 @@ export class BatchPreviewSection extends AntiHookComponent<Props> {
                     <DurationSelect value={addSlotDuration} onChange={setAddSlotDuration} id="addSlotDuration" />
                 </div>
                 <div>
-                    <button type="button" id="addSlotBtn" className="compact-outline-action" title={t.Action_Add()}
+                    <button type="button" id="addSlotBtn" className="batch-add-button" title={t.Action_Add()}
                     onClick={onAddSlot}>+</button>
                 </div>
             </div>
