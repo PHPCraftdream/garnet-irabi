@@ -1,7 +1,7 @@
 @utility tone-batchneutral-plain { @apply text-inherit; }
 @utility tone-batchexisting-soft { @apply text-batchexisting-ink bg-batchexisting-wash; }
 @utility tone-batchrowwarning-soft { @apply bg-batchrowwarning-wash; }
-@utility tone-batchremove-outlined { @apply border-batchremove-edge text-batchremove-ink bg-transparent hover:border-batchremove-edge-hover hover:text-batchremove-ink-hover hover:bg-batchremove-wash-hover; }
+@utility tone-batchremove-outlined { @apply border-batchremove-edge text-batchremove-ink bg-transparent hover:border-batchremove-edge-hover hover:text-batchremove-ink-hover hover:bg-batchremove-wash-hover glass:border-batchremove-edge-glass; }
 /* Компактный размер из master: классы полей лежат в @layer components и грузятся после framework-CSS (IRabi.php), поэтому перебивают px-3/py-[0.4375rem]/text-sm из custom-date-input и cdp-native-input без !important. */
 @utility shape-batch-compact-input { @apply px-2 py-1; }
 @utility type-batch-compact-input { font-size: 0.8rem; }
@@ -60,7 +60,7 @@
   .batch-preview-row-warning { @apply tone-batchrowwarning-soft; }
   .batch-preview-date-input { @apply behavior-date-field focus-date-field motion-date-field shape-batch-compact-input type-batch-compact-input layout-batch-date-input tone-batchneutral-plain; }
   .slot-time-input { @apply layout-date-field behavior-date-field focus-date-field motion-date-field shape-batch-compact-input type-batch-compact-input tone-batchneutral-plain; }
-  .slot-remove-btn { @apply tone-batchremove-outlined layout-compact-action shape-compact-action type-compact-action behavior-compact-action effect-compact-action motion-compact-action; }
+  .slot-remove-btn { @apply tone-batchremove-outlined layout-compact-action shape-compact-action type-compact-action behavior-compact-action effect-compact-action motion-compact-action pattern-glass-button; }
   .batch-field-label { @apply shape-batch-label layout-batch-label type-batch-label tone-supportsecondary-plain; }
   .batch-input { @apply tone-garnetfield-outlined shape-native-control shape-native-field layout-native-select type-native-select focus-native-select motion-native-select; }
   .batch-date-row { @apply layout-batch-date-row tone-batchneutral-plain; }
@@ -73,7 +73,6 @@
   .batch-preview-heading { @apply shape-batch-cell type-batch-heading tone-batchtable-outlined; }
 }
 
-/* Сохраняет приоритет над стилями общей кнопки. */
-/* valid-function-class: селектор по legacy-классу .compact-outline-action, которого нет в списке функциональных классов конфигурации, и unlayered-перекрытие кнопки фреймворка. */
-/* carburetor-disable-next-line valid-function-class */
-.batch-preview-add-row .compact-outline-action { @apply shape-confirm-button shape-batch-add-button type-confirm-button; }
+@layer components {
+  .batch-add-button { @apply tone-glasscompact-outlined layout-compact-action shape-confirm-button shape-batch-add-button type-confirm-button behavior-compact-action effect-compact-action motion-compact-action pattern-glass-button-frost; }
+}

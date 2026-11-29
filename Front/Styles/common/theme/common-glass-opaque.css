@@ -1,0 +1,12 @@
+/* prefers-reduced-transparency: the app's frosted fills turn opaque (the frost is switched off by the `reduced-transparency` variant). */
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --color-userbalance-wash-glass: var(--palette-bg-surface);
+    --color-userdashempty-wash-glass: var(--palette-bg-surface);
+  }
+
+  [data-theme="dark"] {
+    --color-userbalance-wash-glass: var(--palette-bg-surface-dark);
+    --color-userdashempty-wash-glass: var(--palette-bg-surface-dark);
+  }
+}

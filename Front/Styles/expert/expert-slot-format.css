@@ -1,5 +1,7 @@
 @utility tone-editslotnotice-soft { @apply bg-editslotnotice-wash text-current; }
-@utility tone-expertslotpending-border { @apply border-expertslotpending-edge; }
+@utility tone-expertpendingpanel-panel { @apply text-inherit bg-expertpendingpanel-wash border-expertpendingpanel-edge from-expertpendingpanel-ink via-transparent to-expertpendingpanel-ink-subtle glass:border-expertpendingpanel-edge-glass; }
+@utility tone-slotcardfree-outlined { @apply border-slotcardfree-edge glass:border-slotcardfree-edge-glass; }
+@utility tone-slotcardbooked-outlined { @apply border-slotcardbooked-edge glass:border-slotcardbooked-edge-glass; }
 @utility shape-expert-slots-pending { @apply mb-4 border; }
 @utility shape-expert-slots-calendar { @apply space-y-5; }
 @utility shape-expert-slots-actions { @apply mb-4; }
@@ -55,16 +57,12 @@
   .expert-slot-card-status[data-slot-state="completed"] { @apply tone-batchproposed-soft; }
   .expert-slot-card-status[data-slot-state="cancelled"] { @apply tone-expertcardcancelled-soft; }
 
-  /* valid-function-class: правила адресуют legacy-селекторы по классам и атрибутам (section-soft, .invalid-feedback, .booking-card-shell, .btn-outline-warning-full), которых нет в списке функциональных классов конфигурации, и unlayered-перекрытие кнопки фреймворка. */
-  /* carburetor-disable-next-line valid-function-class */
-  .section-soft[data-expert-slots="pending"] { @apply tone-expertslotpending-border shape-expert-slots-pending type-create-slot-error; }
-  /* carburetor-disable-next-line valid-function-class */
-  .section-soft[data-expert-slots="calendar"] { @apply tone-sectioninherit-plain shape-expert-slots-calendar; }
+  .expert-slots-pending-panel { @apply tone-expertpendingpanel-panel shape-section-soft shape-expert-slots-pending shape-glass-panel effect-glass-section type-create-slot-error; }
+  .expert-slots-calendar-panel { @apply tone-sectionsoft-panel shape-section-soft shape-expert-slots-calendar shape-glass-panel effect-glass-section; }
   .expert-slots-actions { @apply tone-batchneutral-plain shape-expert-slots-actions layout-expert-slots-actions; }
   .slot-field-invalid { @apply layout-date-field shape-date-field type-date-field behavior-date-field tone-batchneutral-plain focus-date-field motion-date-field; }
   .invalid-feedback { @apply tone-batchneutral-plain; }
-  /* carburetor-disable-next-line valid-function-class */
-  .invalid-feedback[data-slot-error="server"] { @apply tone-externaldanger-plain shape-create-slot-error type-create-slot-error; }
+  .slot-server-error { @apply tone-externaldanger-plain shape-create-slot-error type-create-slot-error; }
   .expert-slots-list-heading { @apply tone-batchneutral-plain shape-expert-slots-list-heading; }
   .expert-slots-list-grid { @apply tone-batchneutral-plain layout-expert-slots-list-grid; }
   .expert-slots-list-empty { @apply tone-supportmuted-plain; }
@@ -89,10 +87,10 @@
   .slot-format-hint { @apply tone-supportmuted-plain shape-slot-format-hint type-slot-format-hint; }
 }
 
-/* Unlayered integration overrides retain precedence. */
-/* carburetor-disable-next-line valid-function-class */
-.booking-card-shell[data-slot-status="free"] { border-color: #86efac !important; }
-/* carburetor-disable-next-line valid-function-class */
-.booking-card-shell[data-slot-status="booked"] { border-color: #fde68a !important; }
-/* carburetor-disable-next-line valid-function-class */
-.btn-outline-warning-full[data-slot-card-action="compact"] { @apply w-auto shape-compact-action type-compact-action; }
+@layer components {
+  .expert-slot-card {
+    @apply tone-glasscard-outlined shape-booking-card layout-booking-card effect-booking-card pattern-glass-panel-hover;
+    &[data-slot-status="free"] { @apply tone-slotcardfree-outlined; }
+    &[data-slot-status="booked"] { @apply tone-slotcardbooked-outlined; }
+  }
+}

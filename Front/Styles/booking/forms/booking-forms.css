@@ -19,7 +19,7 @@
 
 @layer components {
   .booking-form-container { @apply tone-bookneutral-plain shape-book-form-container; }
-  .booking-form-card { @apply tone-cardsurface-outlined shape-book-form-card layout-booking-card effect-booking-card; }
+  .booking-form-card { @apply tone-glasscard-outlined shape-book-form-card layout-booking-card effect-booking-card pattern-glass-panel-hover; }
   .booking-form-body { @apply tone-bookneutral-plain shape-book-form-body; }
   .booking-form-title { @apply tone-widgetim-plain shape-book-form-title type-book-form-title; }
   .booking-form-details { @apply tone-bookneutral-plain shape-book-form-details; }
@@ -35,5 +35,5 @@
   .reschedule-options { @apply tone-bookneutral-plain layout-reschedule-options; }
   .reschedule-option { @apply tone-bookneutral-plain layout-reschedule-option behavior-reschedule-option; }
   .reschedule-actions { @apply tone-bookneutral-plain layout-reschedule-actions; }
-  .reschedule-dismiss { @apply tone-confirmsecondary-solid layout-compact-action shape-confirm-button type-confirm-button behavior-compact-action effect-compact-action motion-compact-action; }
+  .reschedule-dismiss { @apply tone-glasssecondary-solid layout-compact-action shape-confirm-button type-confirm-button behavior-compact-action effect-compact-action motion-compact-action pattern-glass-button-frost; }
 }

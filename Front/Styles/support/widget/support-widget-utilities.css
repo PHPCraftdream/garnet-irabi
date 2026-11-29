@@ -1,4 +1,5 @@
 @utility tone-widgetneutral-plain { @apply text-inherit; }
+@utility tone-adminsupportinput-outlined { @apply text-adminsupportinput-ink bg-adminsupportinput-wash border-adminsupportinput-edge focus:border-adminsupportinput-edge-focus focus:ring-adminsupportinput-edge-focus/15 placeholder:text-adminsupportinput-ink-placeholder; }
 @utility layout-widget-inline-actions { @apply flex items-center gap-2; }
 @utility layout-widget-reply-row { @apply flex gap-2; }
 @utility shape-widget-ticket-list { @apply h-full; }
@@ -180,6 +181,8 @@
 @utility shape-admin-support-stale { @apply mb-3; }
 @utility shape-admin-support-stale-dismiss { @apply ml-2; }
 @utility tone-adminsupportdismiss-outline { @apply border-transparent text-inherit; }
+@utility tone-glassadminsupportdismiss-outline { @apply border-transparent text-inherit glass:border-glassadminsupportdismiss-edge-glass; }
+@utility tone-bookview-outline { @apply border-transparent text-inherit glass:border-bookview-edge-glass; }
 
 @utility layout-admin-support-queue-subject { @apply inline-flex items-center gap-1; }
 @utility type-admin-support-queue-link { @apply hover:underline text-left font-medium; }

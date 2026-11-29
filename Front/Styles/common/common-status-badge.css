@@ -16,12 +16,16 @@
 @utility tone-entityadmin-outline { @apply border-entityadmin-edge text-entityadmin-ink hover:border-entityadmin-edge-hover hover:text-entityadmin-ink-hover; }
 
 /* Семейства avatar нет в .carburetorrc.json: у аватара тон welcomeavatar soft, край entityadmin border. */
+@utility shape-avatar-row-offset { @apply mt-0.5; }
+
 @layer components {
   /* Вариант ссылки на автора: раньше приходил отдельным доп. классом. */
   .entity-person-support-author { @apply layout-entity-person-group tone-bookaccent-plain type-entity-person-support-author; }
   .avatar-circle { @apply shape-avatar-sm layout-avatar-center layout-avatar-fixed type-avatar-initials-sm tone-welcomeavatar-soft; }
   .avatar-circle-lg { @apply shape-avatar-lg layout-avatar-center type-avatar-initials-lg tone-welcomeavatar-soft; }
   .avatar-circle-img { @apply shape-avatar-sm shape-avatar-photo layout-avatar-fixed tone-entityadmin-border; }
+  .avatar-row-circle { @apply shape-avatar-sm shape-avatar-row-offset layout-avatar-center layout-avatar-fixed type-avatar-initials-sm tone-welcomeavatar-soft; }
+  .avatar-row-img { @apply shape-avatar-sm shape-avatar-photo shape-avatar-row-offset layout-avatar-fixed tone-entityadmin-border; }
   .avatar-circle-lg-img { @apply shape-avatar-lg shape-avatar-photo tone-entityadmin-border; }
   .entity-person-link { @apply tone-bookaccent-plain type-book-place-link; }
   .entity-person-group { @apply tone-bookneutral-plain layout-entity-person-group; }

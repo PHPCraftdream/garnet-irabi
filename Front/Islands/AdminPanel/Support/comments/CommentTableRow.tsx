@@ -46,7 +46,7 @@ export class CommentTableRow extends AntiHookComponent<{row: AdminCommentRow} & 
                 {row.moderation_status !== 'rejected' && (
                     <button
                         type="button"
-                        className="slot-remove-btn" data-comment-action="offset"
+                        className="inline-remove-action"
                         onClick={this.reject}
                         data-test-id={`comment-reject-${row.id}`}
                     >
@@ -56,7 +56,7 @@ export class CommentTableRow extends AntiHookComponent<{row: AdminCommentRow} & 
                 {row.moderation_status !== 'flagged' && (
                     <button
                         type="button"
-                        className="slot-remove-btn" data-comment-action="offset"
+                        className="inline-remove-action"
                         onClick={this.flag}
                         data-test-id={`comment-flag-${row.id}`}
                     >
@@ -92,7 +92,7 @@ export class CommentTableRow extends AntiHookComponent<{row: AdminCommentRow} & 
                 <td className="token-cell"><CommentStatusCell row={row} /></td>
                 <td className="token-cell">{this.renderModeration()}</td>
                 <td className="token-cell">
-                    <button type="button" className="btn-outline-warning-full" data-token-action="compact"
+                    <button type="button" className="warning-compact-action"
                         onClick={this.toggle}
                         data-test-id={row.is_hidden ? `comment-unhide-${row.id}` : `comment-hide-${row.id}`}>
                         {row.is_hidden ? t.Comment_Unhide() : t.Comment_Hide()}

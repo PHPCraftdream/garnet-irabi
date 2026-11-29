@@ -2,9 +2,11 @@
    @apply не видит ни темы Garnet, ни ролей модулей фреймворка. Список повторяет
    набор и порядок modules/ из framework.less; вывода эти строки не дают. */
 @reference "../../vendor/phpcraftdream/garnet-framework/FrontBuilder/node_modules/tailwindcss/index.css";
-@reference "../../vendor/phpcraftdream/garnet-framework/Bundle/Front/Styles/modules/theme.css";
+@reference "../../vendor/phpcraftdream/garnet-framework/Bundle/Front/Styles/modules/carburetor-theme.css";
+@reference "../../vendor/phpcraftdream/garnet-framework/Bundle/Front/Styles/modules/carburetor-base.css";
 @reference "../../vendor/phpcraftdream/garnet-framework/Bundle/Front/Styles/modules/carburetor-native-select.css";
 @reference "../../vendor/phpcraftdream/garnet-framework/Bundle/Front/Styles/modules/carburetor-classes.css";
+@reference "../../vendor/phpcraftdream/garnet-framework/Bundle/Front/Styles/modules/carburetor-status.css";
 @reference "../../vendor/phpcraftdream/garnet-framework/Bundle/Front/Styles/modules/carburetor-calendar.css";
 @reference "../../vendor/phpcraftdream/garnet-framework/Bundle/Front/Styles/modules/carburetor-attachment.css";
 @reference "../../vendor/phpcraftdream/garnet-framework/Bundle/Front/Styles/modules/carburetor-upload.css";
@@ -52,4 +54,8 @@
 @reference "../../vendor/phpcraftdream/garnet-framework/Bundle/Front/Styles/modules/carburetor-admin-log-detail.css";
 @reference "../../vendor/phpcraftdream/garnet-framework/Bundle/Front/Styles/modules/carburetor-admin-log-sections.css";
 @reference "../../vendor/phpcraftdream/garnet-framework/Bundle/Front/Styles/modules/carburetor-primary-action.css";
-@reference "../../vendor/phpcraftdream/garnet-framework/Bundle/Front/Styles/modules/glass.css";
+@reference "../../vendor/phpcraftdream/garnet-framework/Bundle/Front/Styles/modules/carburetor-glass.css";
+@reference "../../vendor/phpcraftdream/garnet-framework/Bundle/Front/Styles/modules/carburetor-glass-controls.css";
+@reference "../../vendor/phpcraftdream/garnet-framework/Bundle/Front/Styles/modules/carburetor-glass-notice.css";
+@reference "../../vendor/phpcraftdream/garnet-framework/Bundle/Front/Styles/modules/carburetor-grid-table.css";
+@reference "../../vendor/phpcraftdream/garnet-framework/Bundle/Front/Styles/modules/carburetor-glass-opaque.css";

@@ -114,7 +114,7 @@ export class SupportTicketFilters extends AntiHookComponent<FiltersProps> {
     /** Формирует представление данных для соответствующего раздела панели. */
     render() {
         return (
-            <div className="admin-bookings-filters" data-support-filters>
+            <div className="support-filters-panel">
                 {this.renderPeople()}
                 {this.renderDatesAndReset()}
             </div>

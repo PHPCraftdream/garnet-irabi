@@ -31,10 +31,11 @@
 
 @utility layout-admin-money-spinner-wrap { @apply inline-flex items-center gap-1; }
 @utility layout-admin-money-spinner { @apply inline-block; }
-@utility shape-admin-money-spinner { @apply w-4 h-4 border-2 rounded-full; }
+@utility shape-admin-money-spinner { @apply w-4 h-4 border-x-2 border-b-2 pt-0.5 rounded-full; }
 @utility motion-admin-money-spinner { @apply animate-spin; }
 @utility tone-moneyspinner-outline { @apply border-current; }
 
+@utility tone-ledgerreference-outlined { @apply border-ledgerreference-edge bg-ledgerreference-wash; }
 @utility shape-admin-ledger-reference { @apply p-3 border-t; }
 @utility layout-admin-ledger-reference { @apply grid grid-cols-2 gap-x-6 gap-y-1; }
 
@@ -108,15 +109,15 @@
   .admin-user-flag[data-tone="btn-outline-secondary"] { @apply tone-bookdismiss-outlined; }
   .admin-user-flag-success { @apply tone-compactsuccess-solid layout-compact-action shape-compact-action type-compact-action behavior-compact-action effect-compact-action effect-confirm-success motion-compact-action; }
   .admin-user-flag[data-tone="btn-secondary"] { @apply tone-confirmsecondary-solid; }
-  .admin-user-secondary-action { @apply tone-bookdismiss-outlined layout-compact-action shape-compact-action shape-admin-user-action-offset type-compact-action behavior-compact-action effect-compact-action motion-compact-action; }
-  .admin-user-clear-action { @apply tone-confirmdanger-solid layout-compact-action shape-compact-action shape-admin-user-action-offset type-compact-action behavior-compact-action effect-compact-action effect-confirm-danger motion-compact-action; }
+  .admin-user-secondary-action { @apply tone-glassbookdismiss-outlined layout-compact-action shape-compact-action shape-admin-user-action-offset type-compact-action behavior-compact-action effect-compact-action motion-compact-action pattern-glass-button; }
+  .admin-user-clear-action { @apply tone-glassdanger-solid layout-compact-action shape-compact-action shape-admin-user-action-offset type-compact-action behavior-compact-action effect-compact-action effect-confirm-danger motion-compact-action pattern-glass-button; }
   .admin-user-bio { @apply tone-supportmuted-plain shape-token-hint; }
   .admin-user-message-label { @apply tone-widgetneutral-plain layout-support-form-label shape-support-form-label type-admin-support-form-label; }
   .admin-user-message-caption { @apply tone-supportmuted-plain shape-token-field type-book-place; }
   .admin-user-message-error { @apply tone-externaldanger-plain shape-token-field type-book-place; }
   .admin-user-clear-warning { @apply tone-widgetneutral-plain shape-token-field; }
   .admin-user-clear-mismatch { @apply tone-externaldanger-plain shape-token-hint type-book-place; }
-  .admin-user-message-cancel { @apply tone-confirmsecondary-solid layout-compact-action shape-confirm-button type-confirm-button behavior-compact-action effect-compact-action motion-compact-action; }
+  .admin-user-message-cancel { @apply tone-glasssecondary-solid layout-compact-action shape-confirm-button type-confirm-button behavior-compact-action effect-compact-action motion-compact-action pattern-glass-button-frost; }
   .admin-user-notice { @apply tone-ticketstatusgreen-soft layout-admin-user-notice shape-admin-user-notice effect-admin-user-notice type-book-place; }
   .admin-user-heading-initials { @apply tone-recipientaccent-soft shape-admin-user-photo layout-im-recipient-avatar type-admin-user-heading-amount behavior-admin-support-history-chevron; }
   .admin-user-heading-photo { @apply tone-widgetneutral-plain shape-admin-user-photo shape-admin-user-photo-fit; }
@@ -136,7 +137,7 @@
   .admin-user-role-badge[data-tone="secondary"] { @apply tone-expertcardcancelled-soft; }
   .admin-user-count-warning { @apply tone-bookwarning-plain; }
   .admin-user-count-danger { @apply tone-externaldanger-plain; }
-  .admin-ledger-reference { @apply tone-supportconv-outlined shape-admin-ledger-reference layout-admin-ledger-reference type-book-place; }
+  .admin-ledger-reference { @apply tone-ledgerreference-outlined shape-admin-ledger-reference layout-admin-ledger-reference type-book-place; }
   .admin-ledger-reference-status { @apply tone-expertcardcancelled-soft layout-book-summary-badge shape-book-summary-badge type-book-summary-badge; }
   .admin-ledger-party-special { @apply tone-supportmuted-plain type-admin-ledger-party-special; }
   .admin-ledger-party-label { @apply tone-supportsecondary-plain type-book-place; }
@@ -173,22 +174,9 @@
   .token-status[data-token-status="exhausted"] { @apply tone-batchrestricted-soft; }
 }
 
-/* Unlayered overrides preserve priority over the external component shapes. */
-/* carburetor-disable-next-line valid-function-class */
-.btn-outline-warning-full[data-token-action="compact"] { @apply w-auto shape-compact-action type-compact-action; }
-/* carburetor-disable-next-line valid-function-class */
-:is(.compact-outline-action, .slot-remove-btn)[data-user-action="offset"] { @apply ml-2; }
-
 @utility type-admin-grid-external-location { @apply text-sm break-all hover:underline; }
 
 @layer components {
   .admin-grid-value-time { @apply tone-widgetneutral-plain type-admin-support-history-time; }
   .admin-grid-external-location { @apply tone-bookaccent-plain type-admin-grid-external-location; }
 }
-
-/* Цвет одной стороны рамки: Tone красит border-color целиком (no-conflicting-classes считает все border-*-color одним свойством), поэтому одна сторона — отдельным правилом. */
-/* carburetor-disable-next-line valid-function-class */
-.admin-money-spinner { border-top-color: transparent; }
-/* Верхняя граница панели — currentColor, как у master (border-t без цвета); тон задаёт --color-border-subtle. */
-/* carburetor-disable-next-line valid-function-class */
-.admin-ledger-reference { border-top-color: currentColor; }

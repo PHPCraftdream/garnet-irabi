@@ -38,7 +38,7 @@ export class TokenTableRow extends AntiHookComponent<Props> {
         data-test-id={`token-regs-${row.id}`}>{t.Admin_Tokens_Registrations()}</button>}
                 <button type="button" className="booking-cancel-dismiss" onClick={this.edit}
         data-test-id={`token-edit-${row.id}`}>{t.Action_Edit()}</button>
-                <button type="button" className="btn-outline-warning-full" data-token-action="compact"
+                <button type="button" className="warning-compact-action"
         onClick={this.toggle} data-test-id={`token-toggle-${row.id}`}>{row.is_disabled ?
         t.Admin_Tokens_Enable() : t.Admin_Tokens_Disable()}</button>
                 <button type="button" className="slot-remove-btn" onClick={this.remove}

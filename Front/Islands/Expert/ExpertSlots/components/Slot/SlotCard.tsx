@@ -45,9 +45,8 @@ interface ActionProps {
 function ActionButton({action, testId, label, onClick}: ActionProps) {
     return (
         <button
-            className={action === 'edit' ? 'compact-outline-action' : action === 'cancel' ? 'btn-outline-warning-full'
+            className={action === 'edit' ? 'compact-outline-action' : action === 'cancel' ? 'warning-compact-action'
             : action === 'delete' ? 'slot-remove-btn' : 'compact-success-action'}
-            data-slot-card-action="compact"
             data-test-id={testId}
             onClick={onClick}
         >
@@ -148,7 +147,7 @@ export class SlotCard extends AntiHookComponent<Props> {
 
         return (
             <div>
-                <div className="booking-card-shell" data-test-id="slot-item" data-slot-id={slot.id}
+                <div className="expert-slot-card" data-test-id="slot-item" data-slot-id={slot.id}
                 data-slot-status={slot.status}>
                     <div className="expert-slot-card-body">
                         {this.renderDetails()}

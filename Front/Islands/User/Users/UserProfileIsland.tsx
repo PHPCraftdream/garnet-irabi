@@ -79,7 +79,7 @@ const ProfileActions: React.FC<{
         {isOwnProfile ? (
             <a
                 href={appUrl('/~profile_edit')}
-                className="primary-action-button" data-profile-size="compact"
+                className="compact-primary-action"
                 data-test-id="user-profile-edit-btn"
             >
                 {actionEdit()}
@@ -87,7 +87,7 @@ const ProfileActions: React.FC<{
         ) : (
             <a
                 href={appUrl(`/im/#to=${user.id}`)}
-                className="primary-action-button" data-profile-size="compact"
+                className="compact-primary-action"
                 data-test-id="user-profile-message-btn"
             >
                 {iMWriteMessage()}
@@ -174,7 +174,7 @@ export class UserProfileIsland extends AntiHookComponent<Props> {
                     <ProfileStats user={user} />
                 </div>
                 {user.bio && (
-                    <div className="section-soft" data-profile-about>
+                    <div className="profile-about-panel">
                         <h4 className="user-profile-about-title">{t.Slot_About()}</h4>
                         <p className="user-profile-bio">{user.bio}</p>
                     </div>
