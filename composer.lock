@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "19c71c0b1d940bfa4fe61bf5c0168993",
+    "content-hash": "592da79eb4a6fe26d8a4aced99764376",
     "packages": [
         {
             "name": "aura/cli",
@@ -1115,16 +1115,16 @@
         },
         {
             "name": "phpcraftdream/garnet-framework",
-            "version": "v0.1.8",
+            "version": "v0.1.9",
             "source": {
                 "type": "git",
                 "url": "https://github.com/PHPCraftdream/garnet-framework.git",
-                "reference": "b4d89111f9a7d3a935186e1ccd741fe7fbca5486"
+                "reference": "4ba7c28fa9a01fc162eaf0806cf267e178d4f8a5"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/PHPCraftdream/garnet-framework/zipball/b4d89111f9a7d3a935186e1ccd741fe7fbca5486",
-                "reference": "b4d89111f9a7d3a935186e1ccd741fe7fbca5486",
+                "url": "https://api.github.com/repos/PHPCraftdream/garnet-framework/zipball/4ba7c28fa9a01fc162eaf0806cf267e178d4f8a5",
+                "reference": "4ba7c28fa9a01fc162eaf0806cf267e178d4f8a5",
                 "shasum": ""
             },
             "require": {
@@ -1192,7 +1192,7 @@
                 "issues": "https://github.com/PHPCraftdream/garnet-framework/issues",
                 "source": "https://github.com/PHPCraftdream/garnet-framework"
             },
-            "time": "2026-12-01T05:55:01+00:00"
+            "time": "2026-12-01T16:12:46+00:00"
         },
         {
             "name": "psr/clock",
