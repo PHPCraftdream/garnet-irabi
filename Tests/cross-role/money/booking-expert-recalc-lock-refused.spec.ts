@@ -157,7 +157,7 @@ test.describe('money: отказ пересчёта эксперту запис�
         // каждый POST. Без него любой POST получает 403 — так этот заход и
         // упал в первый раз.
         await page.goto('/slots/');
-        await page.waitForFunction(() => Boolean((window as any).__GARNET_CSRF__), { timeout: 20000 });
+        await page.waitForFunction(() => Boolean((window as any).__GARNET_CSRF__), undefined, { timeout: 20000 });
         const csrf = String(await page.evaluate(() => (window as any).__GARNET_CSRF__));
         expect(csrf).toBeTruthy();
 

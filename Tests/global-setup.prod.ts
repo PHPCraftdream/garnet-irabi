@@ -68,7 +68,7 @@ async function loginOnce(browser: Browser, role: string, email: string): Promise
         await page.waitForFunction(() => {
             const b = document.querySelector('[data-test-id="auth-submit-btn"]') as HTMLButtonElement | null;
             return !!b && !b.disabled;
-        }, { timeout: 15000 });
+        }, undefined, { timeout: 15000 });
 
         await page.locator('[data-test-id="auth-submit-btn"]').click();
 
@@ -76,6 +76,7 @@ async function loginOnce(browser: Browser, role: string, email: string): Promise
         // widget unmounts on success.
         await page.waitForFunction(
             () => document.querySelector('[data-test-id="auth-submit-btn"]') === null,
+            undefined,
             { timeout: 30000 },
         );
 

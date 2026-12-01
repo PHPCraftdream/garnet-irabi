@@ -5,7 +5,7 @@
 
 import * as fs from 'node:fs';
 import * as path from 'node:path';
-import { Browser, BrowserContext, BrowserContextOptions, Page } from '@playwright/test';
+import { Browser, BrowserContext, BrowserContextOptions, Page, TestInfo } from '@playwright/test';
 import { attachConsoleGuards } from '../guards/console-guards';
 import { scopeHeaders } from './scope-headers';
 import { recordCtxEvent } from './telemetry';
@@ -109,8 +109,8 @@ export function makeRoleContextFixture(role: string): [
 // can't share a single factory — they have to be declared inline
 // below with `async ({ <ctx> }, …)` directly. Build the body once
 // here, instantiate it per role at the use site.
-export async function roleNewPage(ctx: BrowserContext, role: string, parallelIndex: number, use: (p: Page) => Promise<void>) {
-    await resetContextToStorageState(ctx, roleStateFile(parallelIndex, role));
+export async function roleNewPage(ctx: BrowserContext, role: string, testInfo: TestInfo, use: (p: Page) => Promise<void>) {
+    await resetContextToStorageState(ctx, roleStateFile(testInfo.parallelIndex, role), testInfo.project.use.baseURL!);
     const page = await ctx.newPage();
     try { await use(page); } finally { await page.close().catch(() => {}); }
 }

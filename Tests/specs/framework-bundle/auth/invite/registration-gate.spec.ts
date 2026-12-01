@@ -124,6 +124,7 @@ test.describe('Registration gate — registrations_enabled toggle', () => {
         await tickPdConsent(page);
         await page.waitForFunction(
             () => !!(window as any).__GARNET_CSRF__,
+            undefined,
             { timeout: 10000 },
         );
     });

@@ -162,8 +162,11 @@ export async function registerAccount(page: Page, login: string): Promise<void> 
 
 	// Dev .test emails auto-authenticate via AJAX (goTo with pushState).
 	// Wait until auth form disappears (auth-submit-btn gone = auth complete).
+	// Options go THIRD: `waitForFunction(fn, arg, options)`. A bare `{ timeout }` as the
+	// 2nd argument is the function's arg and is ignored (the 10 s actionTimeout applied).
 	await page.waitForFunction(
 		() => document.querySelector('[data-test-id="auth-submit-btn"]') === null,
+		undefined,
 		{ timeout: 30000 }
 	);
 
@@ -192,6 +195,7 @@ export async function loginAccount(page: Page, login: string): Promise<void> {
 
 	await page.waitForFunction(
 		() => document.querySelector('[data-test-id="auth-submit-btn"]') === null,
+		undefined,
 		{ timeout: 30000 }
 	);
 	await page.goto('/');

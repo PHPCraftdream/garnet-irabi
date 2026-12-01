@@ -35,7 +35,7 @@ test.describe('OPcache reset endpoint', () => {
 		try {
 			await roleLogin(page, 'owner');
 			await page.goto('/admin/system/');
-			await page.waitForFunction(() => !!(window as any).__GARNET_CSRF__, { timeout: 10000 });
+			await page.waitForFunction(() => !!(window as any).__GARNET_CSRF__, undefined, { timeout: 10000 });
 
 			const result = await postReset(page);
 
@@ -62,7 +62,7 @@ test.describe('OPcache reset endpoint', () => {
 			// /admin/system/ would 403/no-access for non-owner — go to '/system/' instead
 			// just to mint CSRF + cookies, then call the API directly.
 			await page.goto('/system/');
-			await page.waitForFunction(() => !!(window as any).__GARNET_CSRF__, { timeout: 10000 });
+			await page.waitForFunction(() => !!(window as any).__GARNET_CSRF__, undefined, { timeout: 10000 });
 
 			const result = await postReset(page);
 			// Two valid gates: the route-level middleware short-circuits with a

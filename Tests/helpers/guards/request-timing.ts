@@ -5,7 +5,8 @@
  * The dev server pins every Playwright worker to ONE single-threaded `php -S` process
  * (`X-Test-Worker`), so a slow or leaked request blocks the next navigation of that worker.
  * A navigation that times out is then a symptom; the report names the cause: requests still
- * pending (with their age, also those left over from earlier tests) and the slowest finished ones.
+ * pending (with their age, also those left over from earlier tests), the slowest finished ones and the
+ * timeline of document/fetch/xhr requests (`timeline`: when each started and ended, relative to the test start).
  *
  * Listeners only read; nothing here waits, retries or changes what the test does.
  * Read it with: grep "\[request timing\]" in the run log.
@@ -25,6 +26,8 @@ interface Entry {
 /** Newest requests of this worker process; a worker runs one test at a time. */
 const BUFFER: Entry[] = [];
 const BUFFER_LIMIT = 1000;
+const TIMELINE_TYPES = new Set(['document', 'fetch', 'xhr']);
+const TIMELINE_LIMIT = 60;
 const BY_REQUEST = new WeakMap<Request, Entry>();
 const TRACKED = new WeakSet<BrowserContext>();
 
@@ -99,6 +102,19 @@ export async function reportRequestTiming(testInfo: TestInfo, since: number): Pr
 		.sort((a, b) => b.durationMs - a.durationMs)
 		.slice(0, 8);
 	const failed = finished.filter((e) => e.failure).map((e) => ({ method: e.method, path: e.path, failure: e.failure }));
+	// Ход обращений к серверу по времени, без ассетов: «ушёл ли запрос, когда и сколько шёл».
+	// В `slowest` его не видно, если запрос был короче чанков, а ответ на «список не появился» —
+	// именно здесь (отправлен поздно или шёл долго).
+	const timeline = BUFFER.filter((e) => TIMELINE_TYPES.has(e.type) && e.startedAt >= since - 1000)
+		.slice(0, TIMELINE_LIMIT)
+		.map((e) => ({
+			method: e.method,
+			path: e.path,
+			startedAtMs: e.startedAt - since,
+			endedAtMs: e.endedAt === undefined ? null : e.endedAt - since,
+			status: e.status,
+			failure: e.failure,
+		}));
 
 	const body = JSON.stringify(
 		{
@@ -111,6 +127,7 @@ export async function reportRequestTiming(testInfo: TestInfo, since: number): Pr
 			pending,
 			slowest,
 			failed,
+			timeline,
 		},
 		null,
 		2,

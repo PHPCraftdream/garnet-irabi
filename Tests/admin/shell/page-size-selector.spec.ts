@@ -157,7 +157,7 @@ test.describe('Page-size selector — dev panel does not overlap pagination', ()
 			if (!btn) return false;
 			const pad = parseFloat(getComputedStyle(document.body).paddingBottom);
 			return pad > 0;
-		}, { timeout: 5000 });
+		}, undefined, { timeout: 10000 });
 
 		const measured = await page.evaluate(() => {
 			const btn = document.querySelector('[data-test-id="dev-login-admin"]');

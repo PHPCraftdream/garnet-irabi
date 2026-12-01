@@ -86,27 +86,35 @@ test.describe('Auth code-verify — a failed request recovers instead of freezin
         //     flipped client-side state to INPUT_CODE (handleRequestCode
         //     transitions phase without a reload for the normal, non-
         //     "success" response shape). Intercept the verify POST to fail,
-        //     delayed slightly so there's a reliable window to assert the
-        //     loader is visible before the request resolves.
+        //     but HOLD it until the loader has been asserted: a fixed delay
+        //     (it was 400 ms) is a window the polling assertion can miss
+        //     under load — the form had already recovered by the time the
+        //     next poll ran, and the test reported "loader never showed".
+        let releaseVerify!: () => void;
+        const verifyHeld = new Promise<void>((resolve) => { releaseVerify = resolve; });
         await page.route('**/*', async (route, request) => {
             if (request.method() === 'POST' && request.url().includes('/system/')) {
-                await new Promise((r) => setTimeout(r, 400));
+                await verifyHeld;
                 await route.fulfill({ status: 500, body: 'simulated error' });
                 return;
             }
             await route.continue();
         });
-        // Auth2's input carries a phase-specific test-id (auth-login-input in
-        // the email phase, auth-code-input once code entry is showing) — the
-        // requestCode POST above already flipped the phase.
-        await page.locator('[data-test-id="auth-code-input"]').fill(code as string);
-        await page.locator('[data-test-id="auth-submit-btn"]').click();
+        try {
+            // Auth2's input carries a phase-specific test-id (auth-login-input in
+            // the email phase, auth-code-input once code entry is showing) — the
+            // requestCode POST above already flipped the phase.
+            await page.locator('[data-test-id="auth-code-input"]').fill(code as string);
+            await page.locator('[data-test-id="auth-submit-btn"]').click();
 
-        // ── 3. Loader visible, input/button hidden while the request is
-        //     in flight.
-        await expect(page.locator('[data-test-id="auth-loading"]')).toBeVisible({ timeout: 5000 });
-        await expect(page.locator('[data-test-id="auth-code-input"]')).toBeHidden();
-        await expect(page.locator('[data-test-id="auth-submit-btn"]')).toBeHidden();
+            // ── 3. Loader visible, input/button hidden while the request is
+            //     in flight (it is held, so this cannot race the response).
+            await expect(page.locator('[data-test-id="auth-loading"]')).toBeVisible({ timeout: 5000 });
+            await expect(page.locator('[data-test-id="auth-code-input"]')).toBeHidden();
+            await expect(page.locator('[data-test-id="auth-submit-btn"]')).toBeHidden();
+        } finally {
+            releaseVerify();
+        }
 
         // ── 4. The whole point of the regression: after the 500, the form
         //     recovers — loader gone, input/button visible again. Before the

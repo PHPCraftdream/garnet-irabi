@@ -5,6 +5,7 @@ import mysql from 'mysql2/promise';
 import { newScopedContext } from '../../../../helpers/scoped-test';
 import { DB } from '../../../../helpers/db/db';
 import { roleLogin } from '../../../../helpers/auth/role-login';
+import { PAGE_LOAD_MS } from '../../../../helpers/ui/page-load';
 test.describe.configure({ mode: 'serial' });
 
 const BASE_URL = process.env.BASE_URL || 'http://localhost:8001';
@@ -34,7 +35,21 @@ test.describe('Support tickets — cross-role flow', () => {
         moderatorPage = await devLogin(moderatorContext, 'moderator');
     });
 
+    // Тикет остаётся в БД воркера: следующий проход цепочки (повтор, retry) видел бы его
+    // в списке пользователя под той же темой, и `.first()` брал бы чужой, уже решённый.
     test.afterAll(async () => {
+        if (ticketId) {
+            const conn = await mysql.createConnection(DB);
+            try {
+                await conn.execute(
+                    `DELETE FROM ${tn('support_attachments')} WHERE message_id IN
+                     (SELECT id FROM ${tn('support_messages')} WHERE ticket_id = ?)`, [ticketId]
+                );
+                await conn.execute(`DELETE FROM ${tn('support_messages')} WHERE ticket_id = ?`, [ticketId]);
+                await conn.execute(`DELETE FROM ${tn('support_assignment_log')} WHERE ticket_id = ?`, [ticketId]);
+                await conn.execute(`DELETE FROM ${tn('support_tickets')} WHERE id = ?`, [ticketId]);
+            } finally { await conn.end(); }
+        }
         await userContext?.close();
         await moderatorContext?.close();
     });
@@ -42,7 +57,7 @@ test.describe('Support tickets — cross-role flow', () => {
     // ── User creates ticket ───────────────────────────────────────
 
     test('user: support page loads with new ticket button', async () => {
-        await userPage.goto('/support/');
+        await userPage.goto('/support/', { timeout: PAGE_LOAD_MS });
 
         await Promise.all([
         	expect(userPage.locator('[data-test-id="support-new-ticket-btn"]')).toBeVisible({ timeout: 15000 }),
@@ -140,7 +155,7 @@ test.describe('Support tickets — cross-role flow', () => {
     // ── Moderator sees and responds ───────────────────────────────
 
     test('moderator: admin support page shows the ticket', async () => {
-        await moderatorPage.goto('/admin/support/');
+        await moderatorPage.goto('/admin/support/', { timeout: PAGE_LOAD_MS });
 
         // Verify we actually got the admin support page (not user support page).
         // If moderator lost access (session issue), the admin filter won't appear.
@@ -193,14 +208,14 @@ test.describe('Support tickets — cross-role flow', () => {
     test('moderator: opens ticket and sees messages + context', async () => {
         await moderatorPage.locator(`[data-test-id="support-ticket-${ticketId}"]`).click();
 
-        // Messages visible
+        // Messages and the context toggle come with one ~ticketDetail render: under a loaded
+        // machine it took 5.4 s (measured in the failure report of the admin twin of this
+        // test), so all three share one ceiling instead of 5 s / default.
         await Promise.all([
-        	expect(moderatorPage.locator('text=Автоматический тест создания тикета')).toBeVisible({ timeout: 5000 }),
-        	expect(moderatorPage.locator('text=Дополнение от студента')).toBeVisible(),
+            expect(moderatorPage.locator('text=Автоматический тест создания тикета')).toBeVisible({ timeout: 15000 }),
+            expect(moderatorPage.locator('text=Дополнение от студента')).toBeVisible({ timeout: 15000 }),
+            expect(moderatorPage.locator('[data-test-id="support-context-toggle"]')).toBeVisible({ timeout: 15000 }),
         ]);
-
-        // Context toggle visible
-        await expect(moderatorPage.locator('[data-test-id="support-context-toggle"]')).toBeVisible();
     });
 
     test('moderator: can expand context panel', async () => {
@@ -213,6 +228,11 @@ test.describe('Support tickets — cross-role flow', () => {
     });
 
     test('moderator: replies to ticket', async () => {
+        // The user's page still shows this ticket and polls it every 15 s; the user's read clears
+        // unread_user on the server (`~messages`). Park it, or the bump asserted in the next test
+        // can vanish between the reply and the read. Same fix as in admin-moderates-support step 4.
+        await userPage.goto('about:blank');
+
         await moderatorPage.locator('[data-test-id="support-reply-input"]').fill('Ответ от модератора');
         // Reply XHR triggers the auto-assign + status flip pipeline;
         // wait for the `~reply` endpoint specifically (not just any POST
@@ -260,7 +280,7 @@ test.describe('Support tickets — cross-role flow', () => {
     // ── User sees response but not internal comment ───────────────
 
     test('user: sees moderator reply', async () => {
-        await userPage.goto('/support/');
+        await userPage.goto('/support/', { timeout: PAGE_LOAD_MS });
         await expect(userPage.locator(`[data-test-id="support-ticket-${ticketId}"]`)).toBeVisible({ timeout: 10000 });
         await userPage.locator(`[data-test-id="support-ticket-${ticketId}"]`).click();
 
@@ -305,7 +325,7 @@ test.describe('Support tickets — cross-role flow', () => {
     });
 
     test('user: sees resolved status and system message', async () => {
-        await userPage.goto('/support/');
+        await userPage.goto('/support/', { timeout: PAGE_LOAD_MS });
         await userPage.locator(`[data-test-id="support-ticket-${ticketId}"]`).click();
 
         // System message about status change should be visible.
@@ -332,7 +352,7 @@ test.describe('Support tickets — cross-role flow', () => {
     // ── File attachment (via setInputFiles) ──────────────────────
 
     test('user: can attach file to new ticket', async () => {
-        await userPage.goto('/support/');
+        await userPage.goto('/support/', { timeout: PAGE_LOAD_MS });
         await userPage.locator('[data-test-id="support-new-ticket-btn"]').click();
 
         await userPage.locator('[data-test-id="support-subject-input"]').fill('Тикет с вложением');
