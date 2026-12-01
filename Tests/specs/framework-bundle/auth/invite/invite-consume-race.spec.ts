@@ -75,10 +75,11 @@ async function authIntoInvite(page: Page, token: string, email: string): Promise
     await page.waitForFunction(() => {
         const b = document.querySelector('[data-test-id="auth-submit-btn"]') as HTMLButtonElement | null;
         return !!b && !b.disabled;
-    }, { timeout: 8000 });
+    }, undefined, { timeout: 10000 });
     await page.locator('[data-test-id="auth-submit-btn"]').click();
     await page.waitForFunction(
         () => document.querySelector('[data-test-id="auth-submit-btn"]') === null,
+        undefined,
         { timeout: 15000 },
     );
 }

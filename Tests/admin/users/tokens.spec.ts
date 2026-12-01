@@ -9,12 +9,28 @@ import { test, expect } from '../../helpers/scoped-test';
 
 test.describe.configure({ mode: 'serial' });
 
+/**
+ * Потолок прихода на вкладку: HTML, ~80 чанков острова (2.9 МБ при первом
+ * заходе воркера), запуск острова и ответ `~list`. Замер под `capc 20` при
+ * занятом соседнем воркере: 2.4–3.5 с обычно, до 7 с на холодной загрузке
+ * (чанки 4.1 с + запуск 2.4 с) — а у проверок ниже на этот приход было
+ * 5 с после `domcontentloaded`. Потолок 20 с — запас втрое над замером.
+ */
+const TAB_READY_MS = 20000;
+
 async function openTokensTab(page: any) {
-	// `domcontentloaded` returns once the HTML is parsed; the next
-	// `expect(locator).toBeVisible` polls until the React island mounts.
-	// Default `'load'` would block on every CSS/JS/img subresource —
-	// dead weight against a polling assertion.
+	// Ответ `~list` — момент, когда в острове есть что показывать. Ждём его,
+	// а не гадаем сроком от `domcontentloaded`: дальше проверки ждут только
+	// отрисовку уже пришедших данных, их 5 с хватает.
+	const listLoaded = page.waitForResponse(
+		(r: any) => r.url().includes('/tokens/~list'),
+		{ timeout: TAB_READY_MS },
+	);
+	// `domcontentloaded` returns once the HTML is parsed; default `'load'`
+	// would block on every CSS/JS/img subresource — dead weight against the
+	// response wait above.
 	await page.goto('/admin/?tab=tokens', { waitUntil: 'domcontentloaded' });
+	await listLoaded;
 }
 
 test.describe('Admin — Tokens tab (/admin/?tab=tokens)', () => {

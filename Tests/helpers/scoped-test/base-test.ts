@@ -124,7 +124,7 @@ export const test = baseTest.extend<{ page: Page; __consoleGuard: void; __codeRe
         const stateFile = (testInfo.project.use as any).storageState as string | undefined;
         // Reset cookies + storage between tests so leftover state from
         // the previous spec in this worker doesn't bleed in.
-        await resetContextToStorageState(_sharedContext, stateFile);
+        await resetContextToStorageState(_sharedContext, stateFile, testInfo.project.use.baseURL!);
         const page = await _sharedContext.newPage();
         await use(page);
         // Close the page so the context's page list doesn't grow
@@ -144,19 +144,19 @@ export const test = baseTest.extend<{ page: Page; __consoleGuard: void; __codeRe
     // Test-scoped role pages — fresh page per test, reset state
     // between tests, share the worker context.
     adminPage: async ({ adminContext }, use, testInfo) => {
-        await roleNewPage(adminContext, 'admin', testInfo.parallelIndex, use);
+        await roleNewPage(adminContext, 'admin', testInfo, use);
     },
     expertPage: async ({ expertContext }, use, testInfo) => {
-        await roleNewPage(expertContext, 'expert', testInfo.parallelIndex, use);
+        await roleNewPage(expertContext, 'expert', testInfo, use);
     },
     userPage: async ({ userContext }, use, testInfo) => {
-        await roleNewPage(userContext, 'user', testInfo.parallelIndex, use);
+        await roleNewPage(userContext, 'user', testInfo, use);
     },
     moderatorPage: async ({ moderatorContext }, use, testInfo) => {
-        await roleNewPage(moderatorContext, 'moderator', testInfo.parallelIndex, use);
+        await roleNewPage(moderatorContext, 'moderator', testInfo, use);
     },
     ownerPage: async ({ ownerContext }, use, testInfo) => {
-        await roleNewPage(ownerContext, 'owner', testInfo.parallelIndex, use);
+        await roleNewPage(ownerContext, 'owner', testInfo, use);
     },
 });
 

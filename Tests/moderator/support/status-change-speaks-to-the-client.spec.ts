@@ -67,6 +67,15 @@ async function clientVisibleBodies(ticketId: number): Promise<string[]> {
 	});
 }
 
+async function ticketStatus(ticketId: number): Promise<string> {
+	return withConnection(async (c) => {
+		const [rows] = await c.execute<any[]>(
+			`SELECT status FROM ${tn('support_tickets')} WHERE id = ?`, [ticketId],
+		);
+		return String(rows[0]?.status ?? '');
+	});
+}
+
 async function cleanup(ticketId: number): Promise<void> {
 	if (!ticketId) return;
 	await withConnection(async (c) => {
@@ -125,9 +134,13 @@ test.describe('D-205: a status change speaks to the client, not about the queue'
 		// "Статус изменён: В работе → Эскалирован".
 		await page.locator('[data-test-id="support-status-select"]').selectOption('escalated');
 
-		// Give the write a chance to land before asserting it did NOT happen —
-		// otherwise this passes for the wrong reason.
-		await page.waitForTimeout(2000);
+		// Дождаться самой записи, а не фиксированной паузы: «ничего не
+		// пришло» без подтверждённой записи проходит и тогда, когда запись
+		// ещё не дошла (под нагрузкой одного php-воркера это бывает дольше
+		// 2 с), — а следующая проверка читает статус сразу и видит старый.
+		await expect
+			.poll(() => ticketStatus(ticketId), { timeout: 15000 })
+			.toBe('escalated');
 		const after = await clientVisibleBodies(ticketId);
 		expect(after.length).toBe(before);
 		expect(after.join('\n')).not.toContain('Эскалирован');
@@ -136,12 +149,6 @@ test.describe('D-205: a status change speaks to the client, not about the queue'
 	test('the status itself did change — silence is about wording, not about doing nothing', async () => {
 		// Guards the obvious wrong fix: skipping the status update instead of
 		// skipping the announcement.
-		const status = await withConnection(async (c) => {
-			const [rows] = await c.execute<any[]>(
-				`SELECT status FROM ${tn('support_tickets')} WHERE id = ?`, [ticketId],
-			);
-			return String(rows[0]?.status ?? '');
-		});
-		expect(status).toBe('escalated');
+		expect(await ticketStatus(ticketId)).toBe('escalated');
 	});
 });

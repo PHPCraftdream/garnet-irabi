@@ -23,6 +23,7 @@ import { newScopedContext } from '../../../../helpers/scoped-test';
 import { DB } from '../../../../helpers/db/db';
 import { roleLogin } from '../../../../helpers/auth/role-login';
 import { openAdminSupportQueue, openAdminTicket } from '../../../../helpers/ui/admin-support';
+import { PAGE_LOAD_MS } from '../../../../helpers/ui/page-load';
 import { createDiagnostics } from '../../../../helpers/guards/failure-diagnostics';
 test.describe.configure({ mode: 'serial' });
 
@@ -131,7 +132,7 @@ test.describe('Cross-role: admin moderates user support ticket', () => {
 	// ── Step 1: User creates support ticket ──────────────────────────────
 
 	test('step 1: user navigates to /support/ and creates ticket', async () => {
-		await userPage.goto('/support/');
+		await userPage.goto('/support/', { timeout: PAGE_LOAD_MS });
 
 		await expect(userPage.locator('[data-test-id="support-new-ticket-btn"]')).toBeVisible({ timeout: 10000 });
 		await userPage.locator('[data-test-id="support-new-ticket-btn"]').click();
@@ -205,11 +206,13 @@ test.describe('Cross-role: admin moderates user support ticket', () => {
 		// Should see the user's message. The message comes with ~ticketDetail, which took up to
 		// 5.4 s per support request on a machine with every core busy (measured by the failure
 		// report), so the wait is sized for that request plus the render, like the other steps.
+		// The context toggle is rendered by the same ticketDetail render (failure report: the
+		// tab mounted 1.8 s after the response, 9 ms after a default 5 s wait on the toggle
+		// had expired), so it gets the same ceiling.
 		await Promise.all([
 			expect(adminPage.locator(`text=${TICKET_MESSAGE}`)).toBeVisible({ timeout: 15000 }),
-
-		// Context toggle should be visible (admin feature)
-			expect(adminPage.locator('[data-test-id="support-context-toggle"]')).toBeVisible(),
+			// Context toggle should be visible (admin feature)
+			expect(adminPage.locator('[data-test-id="support-context-toggle"]')).toBeVisible({ timeout: 15000 }),
 		]);
 	});
 
@@ -301,7 +304,7 @@ test.describe('Cross-role: admin moderates user support ticket', () => {
 	test('step 6: user sees admin reply in ticket', async () => {
 		if (!ticketId) { test.skip(); return; }
 
-		await userPage.goto('/support/');
+		await userPage.goto('/support/', { timeout: PAGE_LOAD_MS });
 
 		await userPage.locator(`[data-test-id="support-ticket-${ticketId}"]`).click();
 
@@ -398,7 +401,7 @@ test.describe('Cross-role: admin moderates user support ticket', () => {
 	test('step 8: user sees resolved status and system message', async () => {
 		if (!ticketId) { test.skip(); return; }
 
-		await userPage.goto('/support/');
+		await userPage.goto('/support/', { timeout: PAGE_LOAD_MS });
 
 		await userPage.locator(`[data-test-id="support-ticket-${ticketId}"]`).click();
 

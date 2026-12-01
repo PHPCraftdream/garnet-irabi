@@ -214,13 +214,25 @@ test.describe('Personal Messages (IM) — cross-role flow', () => {
         	expect(sendBtn).toBeVisible({ timeout: 3000 }),
         	expect(sendBtn).toBeEnabled(),
         ]);
-        await sendBtn.click();
+        // Дождаться ответа на отправку: без этого шаг заканчивается, пока
+        // запрос ещё идёт, и следующий шаг тратит свои секунды на его хвост.
+        // Под capc 20 замерено: ~send 3.0 с.
+        await Promise.all([
+            userPage.waitForResponse(
+                (r) => r.request().method() === 'POST' && r.url().includes('/im/~send'),
+                { timeout: 15000 },
+            ),
+            sendBtn.click(),
+        ]);
     });
 
     test('step 1e: user message appears in the thread', async () => {
         // After sending, the view should switch to the conversation thread
         const messagesList = userPage.locator('[data-test-id="im-messages-list"]');
-        await expect(messagesList).toBeVisible({ timeout: 5000 });
+        // Ветка появляется после ответа ~messages, который остров запрашивает
+        // сразу после отправки; под capc 20 замерено 5.3 с (рядом ~conversations
+        // 4.7 с) — 5 с по умолчанию не хватает.
+        await expect(messagesList).toBeVisible({ timeout: 15000 });
 
         // Check for the message specifically within the messages list (not conversation snippet)
         await expect(
@@ -265,11 +277,11 @@ test.describe('Personal Messages (IM) — cross-role flow', () => {
         );
         await expertPage.locator('[data-test-id="im-reply-btn"]').click();
 
-        // Verify the reply appears in the thread (look within messages list)
+        // Ответ появляется после ~send (1.8 с) и ~messages (до 5.3 с под capc 20): 5 с мало.
         const messagesList = expertPage.locator('[data-test-id="im-messages-list"]');
         await expect(
             messagesList.locator('text=Здравствуйте! Завтра в 14:00.')
-        ).toBeVisible({ timeout: 5000 });
+        ).toBeVisible({ timeout: 15000 });
     });
 
     // ── Step 4: User sees the reply ────────────────────────────
@@ -280,10 +292,11 @@ test.describe('Personal Messages (IM) — cross-role flow', () => {
         const firstConv = userPage.locator('[data-test-id^="im-conversation-"]:not([data-test-id="im-conversation-list"])').first();
         await firstConv.click();
 
+        // Тред приходит с ~messages (до 5.3 с под capc 20): 5 с мало.
         const messagesList = userPage.locator('[data-test-id="im-messages-list"]');
         await expect(
             messagesList.locator('text=Здравствуйте! Завтра в 14:00.')
-        ).toBeVisible({ timeout: 5000 });
+        ).toBeVisible({ timeout: 15000 });
     });
 
     // ── Step 5: Verify profile links ──────────────────────────────

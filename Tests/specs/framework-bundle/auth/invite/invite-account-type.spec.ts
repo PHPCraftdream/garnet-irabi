@@ -76,6 +76,7 @@ async function registerViaInvite(page: Page, token: string, email: string) {
     // Wait for the form to disappear (auto-login done)
     await page.waitForFunction(
         () => document.querySelector('[data-test-id="auth-submit-btn"]') === null,
+        undefined,
         { timeout: 15000 },
     );
 }
@@ -113,7 +114,7 @@ test.describe('Invite tokens — account_type pins registered account type', () 
         // Simpler: we POST reg_user with required fields straight through fetch.
         await page.goto(`/first-step/token~${token}`);
         await page.waitForLoadState('networkidle');
-        await page.waitForFunction(() => !!(window as any).__GARNET_CSRF__, { timeout: 10000 });
+        await page.waitForFunction(() => !!(window as any).__GARNET_CSRF__, undefined, { timeout: 10000 });
         const submitResult = await page.evaluate(async () => {
             const csrf = (window as any).__GARNET_CSRF__ ?? '';
             const res = await fetch(window.location.href, {
@@ -144,7 +145,7 @@ test.describe('Invite tokens — account_type pins registered account type', () 
 
         await page.goto(`/first-step/token~${token}`);
         await page.waitForLoadState('networkidle');
-        await page.waitForFunction(() => !!(window as any).__GARNET_CSRF__, { timeout: 10000 });
+        await page.waitForFunction(() => !!(window as any).__GARNET_CSRF__, undefined, { timeout: 10000 });
         const submitResult = await page.evaluate(async () => {
             const csrf = (window as any).__GARNET_CSRF__ ?? '';
             const res = await fetch(window.location.href, {

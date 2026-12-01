@@ -31,6 +31,22 @@ type Probe = {
 type Attempt = { probe: Probe; page: Page; failure?: Error };
 
 /**
+ * Потолок одного захода: документ + появление поля, одним сроком.
+ *
+ * Восемь контекстов грузят страницу разом, у каждого свой HTTP-кэш — это
+ * 8 × ~75 скриптов, а документы всех восьми идут в один воркер php (заголовок
+ * X-Test-Worker один на тест) и ждут друг друга. Дефолтные 15 с
+ * `navigationTimeout` и 30 с на поле этого не вмещали: в полном прогоне под
+ * `capc 20` goto падал по 15 с, хотя React #130 тут ни при чём.
+ *
+ * Замер под `capc 20` при занятом соседнем воркере (три пачки по 8 контекстов,
+ * все прошли): документ приходит за 1.8–28 с, поле появляется за 8.9–52 с.
+ * 120 с — запас в 2.3 раза: потолок ловит зависание, а не медленную машину.
+ * Сигнал регрессии — REACT_130 ниже, а не этот срок.
+ */
+const ATTEMPT_BUDGET_MS = 120_000;
+
+/**
  * Один заход: открыть /balance и дождаться поля авторизации, записав по пути
  * ошибки страницы и судьбу запросов ассетов. Падение не бросается, а
  * возвращается — вызывающему нужно и оно, и собранные данные.
@@ -51,19 +67,22 @@ async function attempt(ctx: BrowserContext): Promise<Attempt> {
         }
     });
 
+    const startedAt = Date.now();
     try {
         // Logged-out /balance renders the Auth2 island (auth-login-input).
-        await page.goto('/balance');
+        //
+        // Ждём разбора документа, а не события `load`: `load` — это ещё и все
+        // чанки острова, а предмет проверки (смонтировался ли остров) его не
+        // требует, поле ждёт `toBeVisible` ниже.
+        await page.goto('/balance', { waitUntil: 'domcontentloaded', timeout: ATTEMPT_BUDGET_MS });
         // If the island crashed (#130) its input never renders → this fails too.
-        // 30s, not 15s: 8 truly concurrent PHP-FPM requests against a
-        // shared-hosting worker pool can legitimately queue past 15s under
-        // load — that's host contention, not the React #130 this test
-        // guards against. The regression signal is REACT_130 below, not
-        // this deadline.
-        await expect(page.locator('[data-test-id="auth-login-input"]')).toBeVisible({ timeout: 30000 });
+        await expect(page.locator('[data-test-id="auth-login-input"]'))
+            .toBeVisible({ timeout: Math.max(1, ATTEMPT_BUDGET_MS - (Date.now() - startedAt)) });
         return { probe, page };
     } catch (e) {
-        return { probe, page, failure: e as Error };
+        const error = e as Error;
+        error.message += `\nЗаход шёл ${Date.now() - startedAt} мс из ${ATTEMPT_BUDGET_MS}.`;
+        return { probe, page, failure: error };
     }
 }
 
@@ -123,6 +142,9 @@ async function loadAuthPageWithAssetRetry(ctx: BrowserContext): Promise<string[]
 }
 
 test('auth island hydrates under concurrent load — no React #130', async ({ browser }) => {
+    // Прогрев (до 30 с) + заход (до ATTEMPT_BUDGET_MS) + повтор захода при сорванных
+    // ассетах: дефолтных 90 с на них не хватает.
+    test.setTimeout(30_000 + 2 * ATTEMPT_BUDGET_MS + 30_000);
     const N = 8;
     const contexts = await Promise.all(Array.from({ length: N }, () => newScopedContext(browser)));
     try {

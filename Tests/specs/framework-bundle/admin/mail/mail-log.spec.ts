@@ -132,7 +132,7 @@ test.describe('Admin Mail Log', () => {
         // so we exercise the empty-state cell deterministically.
         const search = page.locator('[data-test-id="admin-grid-search"]');
         await expect(search).toBeVisible({ timeout: 5000 });
-        await search.fill('zzz-no-match-' + Date.now());
+        await searchAdminGrid(page, 'zzz-no-match-' + Date.now());
 
         const tbody = page.locator('tbody');
         await expect(tbody).toBeVisible({ timeout: 5000 });
@@ -166,7 +166,7 @@ test.describe('Admin Mail Log', () => {
         await openMailLog(page);
         const search = page.locator('[data-test-id="admin-grid-search"]');
         await expect(search).toBeVisible({ timeout: 5000 });
-        await search.fill(TEST_EMAIL_DOMAIN);
+        await searchAdminGrid(page, TEST_EMAIL_DOMAIN);
 
         const rows = page.locator(ROW_SELECTOR);
         await expect(rows).toHaveCount(3, { timeout: 10000 });
@@ -227,8 +227,9 @@ test.describe('Admin Mail Log', () => {
         const rows = page.locator(ROW_SELECTOR);
 
         // Filter to only our test rows so the dev-DB clutter doesn't break
-        // strict count assertions below.
-        await search.fill(`user1${TEST_EMAIL_DOMAIN}`);
+        // strict count assertions below. The refetch queues on the worker's single
+        // php process (measured 4.2 s behind ~counts): wait for it, not for a count.
+        await searchAdminGrid(page, `user1${TEST_EMAIL_DOMAIN}`);
         await expect(rows).toHaveCount(1, { timeout: 5000 });
 
         const rowText = await rows.first().textContent();
@@ -236,7 +237,7 @@ test.describe('Admin Mail Log', () => {
 
         // Switch the search to the shared test-domain — should restore all
         // 3 inserted test rows (clearing entirely would also surface dev data).
-        await search.fill(TEST_EMAIL_DOMAIN);
+        await searchAdminGrid(page, TEST_EMAIL_DOMAIN);
         await expect(rows).toHaveCount(3, { timeout: 5000 });
 
         await search.fill('');

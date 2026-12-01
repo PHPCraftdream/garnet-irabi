@@ -59,7 +59,10 @@ async function collectUnfetchableDeclaredAssets(page: Page): Promise<string[]> {
 
     const bad: string[] = [];
     for (const url of declared) {
-        const res = await page.request.get(url);
+        // Сервер рвёт простаивающий keep-alive на 6-й секунде, а агент Playwright держит сокет
+        // без таймаута: первый запрос после паузы ≈6 с (холодная загрузка страницы) ловит
+        // ECONNRESET. GET идемпотентен, maxRetries повторяет только ECONNRESET.
+        const res = await page.request.get(url, { maxRetries: 3 });
         if (!res.ok()) bad.push(`${res.status()} ${url}`);
     }
 

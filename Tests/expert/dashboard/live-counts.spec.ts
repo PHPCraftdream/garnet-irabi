@@ -64,6 +64,49 @@ test.describe('Live nav counters (~counts poll)', () => {
     });
 
     /**
+     * An entry the shared cache got BEFORE this page started is older than the counters in the
+     * page's own HTML (a previous page load, or another account in the same browser left it):
+     * the first poll must fetch instead of repainting the badges with it. Timeout: cold boot up
+     * to 16 s under capc 20 + the 2 s first poll; the stale value would stay until the 22 s one.
+     */
+    test('a shared-cache entry from before this page load is not reused', async ({ page }) => {
+        await page.route(/\/~counts(\?|$)/, route => route.fulfill({
+            status: 200,
+            contentType: 'application/json',
+            body: JSON.stringify({ primaryBadgeCount: 7, unreadIm: 3, unreadSupport: 4 }),
+        }));
+        await page.addInitScript(() => {
+            const stale = { primaryBadgeCount: 9, unreadIm: 8, unreadSupport: 6 };
+            localStorage.setItem('garnet:counts:shared', JSON.stringify({ ts: performance.timeOrigin - 1000, counts: stale }));
+        });
+        await page.goto('/system/');
+
+        await expect(page.locator('[data-test-id="util-messages"] .utility-unread-badge')).toHaveText('3', { timeout: 20000 });
+    });
+
+    /** Cross-tab sharing still works: an entry written after this page started is reused, no request. */
+    test('a shared-cache entry written after this page load is reused without a request', async ({ page }) => {
+        let requests = 0;
+        await page.route(/\/~counts(\?|$)/, route => {
+            requests++;
+            return route.fulfill({
+                status: 200,
+                contentType: 'application/json',
+                body: JSON.stringify({ primaryBadgeCount: 7, unreadIm: 3, unreadSupport: 4 }),
+            });
+        });
+        await page.addInitScript(() => {
+            // A future stamp keeps the entry "fresh" however slow the boot is.
+            const shared = { primaryBadgeCount: 9, unreadIm: 8, unreadSupport: 6 };
+            localStorage.setItem('garnet:counts:shared', JSON.stringify({ ts: Date.now() + 60_000, counts: shared }));
+        });
+        await page.goto('/system/');
+
+        await expect(page.locator('[data-test-id="util-messages"] .utility-unread-badge')).toHaveText('8', { timeout: 20000 });
+        expect(requests).toBe(0);
+    });
+
+    /**
      * D-203: a click that opened a preview modal was observed alongside 3-5
      * duplicate `~counts` reads. Root cause: `poll()` (liveCounts.ts) had no
      * in-flight guard — the interval timer, a `visibilitychange` flip and an

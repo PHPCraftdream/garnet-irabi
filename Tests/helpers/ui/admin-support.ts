@@ -21,18 +21,19 @@
  * очищается, страница перезагружается, на экране гарантированно список.
  */
 import type { Page } from '@playwright/test';
+import { PAGE_LOAD_MS } from './page-load';
 
 export const OPEN_TICKETS_KEY = 'admin-support-open-tickets';
 
 /** Открыть раздел обращений с гарантированно активной вкладкой очереди. */
 export async function openAdminSupportQueue(page: Page): Promise<void> {
-    await page.goto('/admin/support/');
+    await page.goto('/admin/support/', { timeout: PAGE_LOAD_MS });
     await page.evaluate((key: string) => {
         try {
             sessionStorage.removeItem(key);
         } catch { /* хранилище недоступно — значит и восстанавливать нечего */ }
     }, OPEN_TICKETS_KEY);
-    await page.reload();
+    await page.reload({ timeout: PAGE_LOAD_MS });
 }
 
 /**
@@ -51,22 +52,33 @@ export async function openAdminSupportQueue(page: Page): Promise<void> {
  * заглушкой вместо темы, а тему дозапрашивает сама).
  */
 export async function openAdminTicket(page: Page, ticketId: number): Promise<void> {
+    const alreadyOnSupport = new URL(page.url(), 'http://localhost').pathname === '/admin/support/';
+
     // Чистить сохранённые вкладки здесь не нужно и нельзя: путь с хешем в
     // острове обрабатывается ДО чтения sessionStorage и сразу выходит, а
     // очистка через addInitScript осталась бы на все последующие переходы
     // этой страницы — в том числе на перезагрузку, которую отдельная
     // проверка как раз и проверяет.
-    await page.goto(`/admin/support/#ticket=${ticketId}`);
+    await page.goto(`/admin/support/#ticket=${ticketId}`, { timeout: PAGE_LOAD_MS });
 
-    // Перезагрузка — не перестраховка. Если страница УЖЕ на /admin/support/
-    // (а контекст роли живёт дольше одного файла, так что обычно так и есть),
-    // то переход, отличающийся только хешем, происходит в пределах документа:
-    // остров не монтируется заново, а хеш он читает именно при монтировании.
-    // На экране остаётся то, что было — очередь, — и проверка ждёт поле
-    // ответа до таймаута. В одиночном прогоне этого не видно: там страница
-    // приходит с about:blank и документ загружается по-настоящему. Так
-    // падали D-188 и D-167 в полном прогоне и проходили по отдельности.
-    await page.reload();
+    // Перезагрузка нужна только в одном случае. Если страница УЖЕ на
+    // /admin/support/ (а контекст роли живёт дольше одного файла, так что
+    // нередко так и есть), то переход, отличающийся только хешем, происходит
+    // в пределах документа: остров не монтируется заново, а хеш он читает
+    // именно при монтировании. На экране остаётся то, что было — очередь, —
+    // и проверка ждёт поле ответа до таймаута. В одиночном прогоне этого не
+    // видно: там страница приходит с about:blank и документ загружается по-
+    // настоящему. Так падали D-188 и D-167 в полном прогоне и проходили по
+    // отдельности.
+    //
+    // Безусловная перезагрузка стоила дорого: на уже загруженном документе
+    // она выбрасывала готовую деталь тикета и заставляла остров пройти путь
+    // заново (документ, чанки, ticketDetail). Под нагрузкой это 4 с документа
+    // и 3 с запроса поверх первого прохода — в admin-moderates-support шаг 8
+    // текст ответа не успевал появиться за 5 с.
+    if (alreadyOnSupport) {
+        await page.reload({ timeout: PAGE_LOAD_MS });
+    }
 }
 
 /**

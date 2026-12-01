@@ -36,6 +36,19 @@ test.describe('Dashboard -- welcome card', () => {
         await expect(page.locator('[data-test-id="welcome-card"]')).toBeVisible({ timeout: 8000 });
     });
 
+    test('the glass ring of the welcome card is cut to a border, not a fill over the greeting', async ({ page }) => {
+        await openDashboard(page);
+        const card = page.locator('[data-test-id="welcome-card"]');
+        await expect(card).toBeVisible({ timeout: 8000 });
+        // The ring is a ::before gradient: without the exclude-composite mask it covers the whole card and veils the text.
+        const ring = await card.evaluate((el) => {
+            const before = getComputedStyle(el, '::before');
+            return { composite: before.getPropertyValue('mask-composite'), clip: before.getPropertyValue('mask-clip') };
+        });
+        expect(ring.composite).toContain('exclude');
+        expect(ring.clip).toContain('content-box');
+    });
+
     test('welcome card contains a number (balance)', async ({ page }) => {
         await openDashboard(page);
         const text = await page.locator('[data-test-id="welcome-card"]').textContent();
