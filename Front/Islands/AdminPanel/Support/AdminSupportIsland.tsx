@@ -9,7 +9,7 @@ import {I18nForeground as t} from '@/I18nGen/I18nForeground';
 import {SupportTicket, SupportStatus} from '@/Islands/Comms/Support/parts/supportTypes';
 import {StatusBadge} from '@/Islands/Comms/Support/parts/supportRenders';
 import {ALL_STATUSES} from '@/Islands/Comms/Support/parts/render/ALL_STATUSES';
-import {statusLabel} from '@/Islands/AdminPanel/Grid/statusLabel';
+import {statusLabel} from '@/Islands/Comms/Support/parts/render/supportStatus';
 import SupportTicketTab from './SupportTicketTab';
 import {QueueFilterStore, type QueueFilters} from './QueueFilterStore';
 import {formatTs} from '@common/Utils/Time/DateUtils/format/formatTs';

@@ -433,8 +433,8 @@
 
   --color-entityadmin-edge: var(--palette-border);
   --color-entityadmin-edge-hover: var(--palette-accent);
-  --color-entityadmin-ink: var(--palette-text-muted);
-  --color-entityadmin-ink-hover: var(--palette-accent);
+  --color-entityadmin-ink: var(--palette-accent);
+  --color-entityadmin-ink-hover: var(--palette-accent-hover);
 
   --color-glassbookdismiss-edge: var(--palette-border-strong);
   --color-glassbookdismiss-edge-hover: var(--palette-gray-400);

@@ -280,8 +280,8 @@
   --color-expertbookingok-ink: var(--palette-success-dark);
   --color-entityadmin-edge: var(--palette-border-dark);
   --color-entityadmin-edge-hover: var(--palette-accent-dark);
-  --color-entityadmin-ink: var(--palette-text-muted-dark);
-  --color-entityadmin-ink-hover: var(--palette-accent-dark);
+  --color-entityadmin-ink: var(--palette-accent-dark);
+  --color-entityadmin-ink-hover: var(--palette-accent-hover-dark);
   --color-glassbookdismiss-edge: var(--palette-border-strong-dark);
   --color-glassbookdismiss-ink: var(--palette-text-muted-dark);
   --color-glassbookdismiss-ink-hover: var(--palette-text-secondary-dark);
